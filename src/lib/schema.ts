@@ -62,7 +62,7 @@ export const pageUpdated: Record<string, string> = {
   '/': '2026-12-05',
   '/profile': '2026-12-05',
   '/partners': '2026-11-12',
-  '/press': '2026-08-06',
+  '/press': '2026-12-05',
 };
 
 export interface WebPageInput {
