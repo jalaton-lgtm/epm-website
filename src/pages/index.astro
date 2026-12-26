@@ -153,11 +153,43 @@ const partnersIdx = getInstagramPosts().length > 0 ? '04' : '03';
     padding-bottom: clamp(64px, 12vh, 130px);
     padding-top: 140px;
   }
+  /* Below 860px the copy spans the full width, so the left-hand gradient
+     no longer sits behind it, and the kicker lands on the orange race
+     chair (measured 2.0:1 at 375px). This shade is anchored to the text
+     block, not to a percentage of the photo, so it lands behind the kicker
+     whatever the phone's height. It fades in across the empty padding-top
+     and is solid from the kicker down; the face above stays untouched. */
+  @media (max-width: 860px) {
+    .hero-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(14,13,12,0) 0, rgba(14,13,12,0.8) 130px, rgba(14,13,12,0.8) 100%);
+    }
+  }
   .hero .kicker {
     margin-bottom: 22px;
+    /* Shrink to the text so the shade below hugs the line, not the row. */
+    width: fit-content;
+    position: relative;
     /* Small dark shadow so the kicker holds up where it sits over the
        brighter parts of the hero photo. */
     text-shadow: 0 1px 3px rgba(14, 13, 12, 0.9);
+  }
+  /* The shadow alone was not enough: at every width the kicker crosses the
+     rider's arm and the orange chair (detector: 2.0:1). A feathered dark
+     patch right behind the line lifts it clear without dimming the rest of
+     the photo. ::after because tokens.css uses ::before for the dot. */
+  .hero .kicker::after {
+    content: "";
+    position: absolute;
+    inset: -6px -14px;
+    z-index: -1;
+    background: rgba(14, 13, 12, 0.72);
+    filter: blur(10px);
+    pointer-events: none;
   }
   .hero-name {
     font-size: var(--text-hero);

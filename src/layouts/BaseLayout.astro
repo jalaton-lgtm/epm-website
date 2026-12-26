@@ -104,6 +104,12 @@ const CF_ANALYTICS_TOKEN = '12a75a1d8d8241a389a2eb8c79df9472';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Marks the page as script-capable before first paint. The scroll
+        reveal below only hides content under .js, so with JS off (or the
+        observer script failing) everything stays visible, including the
+        footer's noscript contact link. Inline and first in <head> so the
+        class is set before the stylesheet applies, with no flash. */}
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -152,8 +158,9 @@ const CF_ANALYTICS_TOKEN = '12a75a1d8d8241a389a2eb8c79df9472';
   </head>
   <body>
     <span id="top"></span>
+    <a class="skip-link" href="#main">{lang === 'fi' ? 'Siirry sisältöön' : 'Skip to content'}</a>
     <Nav lang={lang} />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} />
@@ -162,15 +169,44 @@ const CF_ANALYTICS_TOKEN = '12a75a1d8d8241a389a2eb8c79df9472';
 
 <style is:global>
   @media (prefers-reduced-motion: no-preference) {
-    .reveal {
+    .js .reveal {
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.7s cubic-bezier(.2, .7, .2, 1), transform 0.7s cubic-bezier(.2, .7, .2, 1);
     }
-    .reveal.in {
+    .js .reveal.in {
       opacity: 1;
       transform: none;
     }
+  }
+
+  /* Hidden until focused: the first Tab on any page lands here, so a
+     keyboard user can jump past the seven nav links. Sits above the fixed
+     nav (z-index 100) when shown. */
+  .skip-link {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    z-index: 200;
+    padding: 12px 16px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    transform: translateY(-120%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+    outline-color: var(--ink);
+  }
+  .skip-link:hover {
+    color: var(--bg);
+  }
+  /* main takes focus only as the skip target; it needs no ring of its own. */
+  main:focus {
+    outline: none;
   }
 </style>
 
