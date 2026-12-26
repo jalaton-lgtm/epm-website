@@ -29,7 +29,7 @@ const posts = (await getCollection('blog', ({ data }) => data.lang === 'fi' && !
               </div>
               <div class="post-body">
                 <span class="mono post-date">{post.data.date.toISOString().slice(0, 10)}</span>
-                <h3>{post.data.title}</h3>
+                <h2>{post.data.title}</h2>
                 {post.data.summary && <p>{post.data.summary}</p>}
                 <span class="more">Lue →</span>
               </div>
@@ -83,8 +83,13 @@ const posts = (await getCollection('blog', ({ data }) => data.lang === 'fi' && !
     flex: 1;
     gap: 10px;
   }
-  .post-body h3 {
+  /* h2, not h3: the index goes h1 -> post titles with nothing between,
+     so h3 skipped a level. Sized and cased like the old h3 so nothing
+     moves on screen. */
+  .post-body h2 {
     margin: 0;
+    font-size: var(--text-h3);
+    text-transform: none;
   }
   .post-body p {
     font-size: 0.9375rem;
