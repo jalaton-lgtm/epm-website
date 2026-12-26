@@ -15,6 +15,8 @@ const otherLangPath = twinOf(canonicalPathOf(Astro.url.pathname, lang), lang);
 // correct: the post is not the blog index.
 const stripSlash = (p: string) => p.replace(/\/+$/, '') || '/';
 const currentPath = stripSlash(Astro.url.pathname);
+// The home pages are the only ones where the bar starts on top of a photo.
+const overPhoto = currentPath === '/' || currentPath === '/fi';
 
 const nav = {
   en: [
@@ -36,7 +38,7 @@ const nav = {
 };
 ---
 
-<header class="nav" id="site-nav">
+<header class:list={["nav", { "over-photo": overPhoto }]} id="site-nav">
   <a href={lang === 'en' ? '/' : '/fi/'} class="brandmark">EPM</a>
   <button class="navtoggle" id="navtoggle" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -109,6 +111,31 @@ const nav = {
   .links a.cta:hover {
     background: var(--accent);
     color: var(--bg);
+  }
+  /* On the home hero, before scrolling, the bar sits on bright sky, where
+     muted and accent text measured 1.5-2.1:1. There the text goes to full
+     ink, the current page is marked by an underline instead of by being the
+     bright one, and Contact becomes a solid button. Desktop only: the phone
+     drawer has its own dark surface. */
+  @media (min-width: 861px) {
+    .nav.over-photo:not(.scrolled) .links a:not(.cta),
+    .nav.over-photo:not(.scrolled) :global(.hud .k) {
+      color: var(--ink);
+    }
+    .nav.over-photo:not(.scrolled) .links a:not(.cta):hover,
+    .nav.over-photo:not(.scrolled) .links a[aria-current="page"] {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 8px;
+    }
+    .nav.over-photo:not(.scrolled) .links a.cta {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    .nav.over-photo:not(.scrolled) .links a.cta:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
   }
   .navtoggle {
     display: none;

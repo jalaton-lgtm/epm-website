@@ -200,23 +200,23 @@ const results = [
     <div class="wrap">
       <div class="sec-head reveal"><span class="idx mono">03</span><h2>Tulokset</h2></div>
       <div class="table-scroll reveal">
-        <table class="results">
+        <table class="results" role="table">
           <caption>Arvokisatulokset 100 m, T54-luokka.</caption>
-          <thead>
-            <tr>
-              <th scope="col">Vuosi</th>
-              <th scope="col">Kilpailu</th>
-              <th scope="col">Tulos</th>
-              <th scope="col">Aika</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Vuosi</th>
+              <th role="columnheader" scope="col">Kilpailu</th>
+              <th role="columnheader" scope="col">Tulos</th>
+              <th role="columnheader" scope="col">Aika</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {results.map((r) => (
-              <tr>
-                <td class="mono yr">{r.year}</td>
-                <td>{r.event}</td>
-                <td class={`mono res ${r.medal ? 'accent-text' : ''}`}>{r.result}</td>
-                <td class="mono time">{r.time}</td>
+              <tr role="row">
+                <td role="cell" class="mono yr">{r.year}</td>
+                <td role="cell" class="event">{r.event}</td>
+                <td role="cell" class={`mono res ${r.medal ? 'accent-text' : ''}`}>{r.result}</td>
+                <td role="cell" class="mono time">{r.time}</td>
               </tr>
             ))}
           </tbody>
@@ -267,6 +267,15 @@ const results = [
   .press-hero h1 {
     margin-top: var(--space-2);
   }
+  /* Same lead as the partners page. */
+  .press-hero .lead {
+    margin-top: var(--space-4);
+    font-size: var(--text-lead);
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    max-width: 32rem;
+  }
   .accent-text {
     color: var(--accent);
   }
@@ -307,7 +316,10 @@ const results = [
   .bio-block p:last-child {
     margin-bottom: 0;
   }
-  .bio-label {
+  /* The second selector outranks .bio-block p, which was setting these
+     labels at body size. */
+  .bio-label,
+  .bio-block .bio-label {
     font-size: 0.6875rem;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -420,5 +432,48 @@ const results = [
 
   @media (max-width: 860px) {
     .image-grid { grid-template-columns: 1fr; }
+  }
+
+  /* On a phone the four columns were wider than the screen and the times
+     sat out of sight. Each row becomes year, event and time, with the result
+     under the event. The roles in the markup keep it a table for screen
+     readers once display changes. */
+  @media (max-width: 600px) {
+    .results {
+      display: block;
+      min-width: 0;
+    }
+    .results caption,
+    .results tbody {
+      display: block;
+    }
+    .results thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .results tbody tr {
+      display: grid;
+      grid-template-columns: 3rem 1fr auto;
+      column-gap: 12px;
+      row-gap: 2px;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .results td {
+      padding: 0;
+      border: 0;
+    }
+    .results .yr { grid-area: 1 / 1; }
+    .results .event { grid-area: 1 / 2; }
+    .results .time { grid-area: 1 / 3; }
+    .results .res {
+      grid-area: 2 / 2 / auto / -1;
+      font-size: 0.75rem;
+      white-space: normal;
+    }
   }
 </style>

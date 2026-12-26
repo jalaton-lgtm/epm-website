@@ -75,6 +75,12 @@ const jsonLd = blogPosting({
   .content :global(p) {
     font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
     margin: 0 0 var(--space-2);
+    /* ~72 characters; uncapped, lines ran to ~130 on desktop. */
+    max-width: 36rem;
+  }
+  /* Markdown wraps photos in a paragraph; those keep the full column. */
+  .content :global(p:has(> img)) {
+    max-width: none;
   }
   .content :global(img) {
     margin: var(--space-3) 0;

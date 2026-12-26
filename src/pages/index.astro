@@ -24,8 +24,8 @@ const partnersIdx = getInstagramPosts().length > 0 ? '04' : '03';
      <PhotoSlot src="/images/hero.jpg" alt="Esa-Pekka Mattila at the start line" placeholder="DROP A HERO PHOTO" showLabel={false} objectPosition="50% 22%" loading="eager" fetchpriority="high" />
     </div>
     <div class="hero-inner wrap">
-      <p class="kicker">Wheelchair Racing · 100m T54 · FIN</p>
       <h1 class="hero-name">Esa-Pekka<br /><span class="accent-text">Mattila.</span></h1>
+      <p class="kicker">Wheelchair Racing · 100m T54 · FIN</p>
       <div class="hero-meta">
         <span>CLASS <b>T54</b></span>
         <span>PB 100M <b>14.08s</b></span>
@@ -143,7 +143,7 @@ const partnersIdx = getInstagramPosts().length > 0 ? '04' : '03';
     inset: 0;
     pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(14,13,12,0.55) 0%, rgba(14,13,12,0) 30%, rgba(14,13,12,0) 45%, rgba(14,13,12,0.78) 82%, rgba(14,13,12,1) 100%),
+      linear-gradient(180deg, rgba(14,13,12,0.7) 0%, rgba(14,13,12,0) 30%, rgba(14,13,12,0) 45%, rgba(14,13,12,0.78) 82%, rgba(14,13,12,1) 100%),
       linear-gradient(90deg, rgba(14,13,12,0.65) 0%, rgba(14,13,12,0) 55%);
   }
   .hero-inner {
@@ -169,27 +169,15 @@ const partnersIdx = getInstagramPosts().length > 0 ? '04' : '03';
       background: linear-gradient(180deg, rgba(14,13,12,0) 0, rgba(14,13,12,0.8) 130px, rgba(14,13,12,0.8) 100%);
     }
   }
+  /* Below the name, on the dark end of the photo. Above it, the line crossed
+     the rider's hand and needed a blurred patch that read as a smudge. */
   .hero .kicker {
-    margin-bottom: 22px;
-    /* Shrink to the text so the shade below hugs the line, not the row. */
-    width: fit-content;
-    position: relative;
-    /* Small dark shadow so the kicker holds up where it sits over the
-       brighter parts of the hero photo. */
-    text-shadow: 0 1px 3px rgba(14, 13, 12, 0.9);
+    margin-top: 28px;
+    /* Orange measured down to 3:1 over the wheel; only the dot keeps it. */
+    color: var(--ink);
   }
-  /* The shadow alone was not enough: at every width the kicker crosses the
-     rider's arm and the orange chair (detector: 2.0:1). A feathered dark
-     patch right behind the line lifts it clear without dimming the rest of
-     the photo. ::after because tokens.css uses ::before for the dot. */
-  .hero .kicker::after {
-    content: "";
-    position: absolute;
-    inset: -6px -14px;
-    z-index: -1;
-    background: rgba(14, 13, 12, 0.72);
-    filter: blur(10px);
-    pointer-events: none;
+  .hero .kicker::before {
+    color: var(--accent);
   }
   .hero-name {
     font-size: var(--text-hero);
@@ -204,7 +192,7 @@ const partnersIdx = getInstagramPosts().length > 0 ? '04' : '03';
     display: flex;
     flex-wrap: wrap;
     gap: 10px 26px;
-    margin-top: 30px;
+    margin-top: 16px;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     letter-spacing: 0.09em;
