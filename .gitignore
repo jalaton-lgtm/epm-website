@@ -23,3 +23,7 @@ src/data/instagram.json
 
 # rebuild-cron local secrets
 .dev.vars
+
+# Image variants: written by scripts/image-variants.mjs on every build
+public/_img/
+src/data/image-variants.json

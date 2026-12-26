@@ -230,7 +230,7 @@ const results = [
       <div class="sec-head reveal"><span class="idx mono">04</span><h2>Kuva</h2></div>
       <div class="image-grid">
         <div class="image-item reveal">
-          <PhotoSlot src="/images/portrait.jpg" alt="Esa-Pekka Mattila" aspect="4/5" />
+          <PhotoSlot src="/images/portrait.jpg" alt="Esa-Pekka Mattila" aspect="4/5" sizes="(max-width: 860px) 100vw, 500px" />
           <p class="bio-label mono">esa-pekka-mattila-01-portrait.jpg</p>
         </div>
         <div class="prose reveal">
@@ -286,7 +286,7 @@ const results = [
   .prose p {
     font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
     margin-bottom: var(--space-2);
-    max-width: 44rem;
+    max-width: 36rem;
   }
 
   /* Esittelytekstit omissa lohkoissaan, jotta toimittaja näkee mistä
@@ -294,7 +294,7 @@ const results = [
   .bios {
     display: grid;
     gap: var(--space-3);
-    max-width: 44rem;
+    max-width: 36rem;
   }
   .bio-block {
     border-left: 2px solid var(--accent);

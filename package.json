@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/fetch-instagram.mjs",
+    "predev": "node scripts/image-variants.mjs",
+    "prebuild": "node scripts/fetch-instagram.mjs && node scripts/image-variants.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check:dates": "node scripts/check-dates.mjs",
@@ -20,6 +21,7 @@
     "@fontsource/jetbrains-mono": "^5.1.0",
     "@fontsource/space-grotesk": "^5.1.0",
     "astro": "^4.16.0",
-    "preact": "^10.29.8"
+    "preact": "^10.29.8",
+    "sharp": "^0.33.5"
   }
 }
