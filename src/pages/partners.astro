@@ -242,16 +242,18 @@ import { currentPartners as p } from '../lib/partners';
     /* Clears the fixed nav when arriving via /partners#speaking */
     scroll-margin-top: 90px;
   }
+  /* 36rem holds the measure near 72 characters at the 19px top of the
+     clamp; 44rem ran to ~88. Every 36rem on this page is the same column. */
   .narrative .prose p {
     font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
     margin-bottom: var(--space-2);
-    max-width: 44rem;
+    max-width: 36rem;
   }
   /* Matches .narrative .prose p's measure so the film sits in the same
      column as the paragraph it evidences. The section's prose is split
      either side of it, so the block carries its own vertical rhythm. */
   .wheels {
-    max-width: 44rem;
+    max-width: 36rem;
     margin-block: var(--space-4);
   }
   .narrative .prose p:last-child {
@@ -265,7 +267,7 @@ import { currentPartners as p } from '../lib/partners';
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    max-width: 44rem;
+    max-width: 36rem;
     margin: 0;
     padding: 0;
   }
@@ -278,7 +280,7 @@ import { currentPartners as p } from '../lib/partners';
      read as one column, with the heading carrying the separation rather
      than a rule or a box. */
   .offer {
-    max-width: 44rem;
+    max-width: 36rem;
     margin-top: var(--space-4);
   }
   .offer h3 {

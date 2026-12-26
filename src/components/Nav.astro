@@ -104,9 +104,11 @@ const nav = {
     color: var(--accent);
     border: 1px solid var(--accent);
   }
+  /* Dark text on the orange fill: white on --accent is 3.6:1, under AA for
+     12px text; --bg on --accent is 5.4:1. */
   .links a.cta:hover {
     background: var(--accent);
-    color: #fff;
+    color: var(--bg);
   }
   .navtoggle {
     display: none;

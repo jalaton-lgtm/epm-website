@@ -1,4 +1,6 @@
 ---
+import { variantsFor } from '../lib/imageVariants';
+
 export interface Props {
   src?: string;
   alt?: string;
@@ -22,7 +24,13 @@ export interface Props {
   loading?: 'eager' | 'lazy';
   decoding?: 'sync' | 'async' | 'auto';
   fetchpriority?: 'high' | 'low' | 'auto';
+
+  // How wide the slot renders, as an <img sizes> value, so the browser picks
+  // the right width from the srcset. Default 100vw is never too small, only
+  // sometimes larger than needed; pass a narrower value for grid cells.
+  sizes?: string;
 }
+
 const {
   src,
   alt = '',
@@ -33,11 +41,29 @@ const {
   loading,
   decoding,
   fetchpriority,
+  sizes = '100vw',
 } = Astro.props;
+
+// AVIF/WebP width variants from scripts/image-variants.mjs, when it made
+// them. Without them this renders the plain <img> it always did.
+const variants = src ? variantsFor(src) : null;
 ---
 
 <div class="photo-slot" style={aspect ? `aspect-ratio: ${aspect};` : ''}>
-  {src ? (
+  {src && variants ? (
+    <picture>
+      <source type="image/avif" srcset={variants.avif} sizes={sizes} />
+      <source type="image/webp" srcset={variants.webp} sizes={sizes} />
+      <img
+        src={src}
+        alt={alt}
+        style={`object-position: ${objectPosition};`}
+        loading={loading}
+        decoding={decoding}
+        fetchpriority={fetchpriority}
+      />
+    </picture>
+  ) : src ? (
     <img
       src={src}
       alt={alt}

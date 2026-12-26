@@ -103,11 +103,19 @@ const watchUrl = `https://www.youtube.com/watch?v=${id}`;
     gap: var(--space-1);
     padding: var(--space-3);
     text-align: left;
-    background: repeating-linear-gradient(
-      135deg,
-      var(--placeholder-a) 0 14px,
-      var(--placeholder-b) 14px 28px
-    );
+    /* The text sits on the lower part of the plate. On the bare stripe the
+       muted meta line measured 4.0:1 and the orange play label 3.8:1, both
+       under 4.5:1. The top layer darkens the bottom toward --bg so the text
+       clears AA while the stripe still shows above it. Stops are in px from
+       the bottom, not %, because the text block is a fixed height: at 375px
+       the plate is only ~186px tall and a % ramp left the meta line at 4.4:1. */
+    background:
+      linear-gradient(0deg, rgba(14, 13, 12, 0.85) 0, rgba(14, 13, 12, 0.75) 150px, rgba(14, 13, 12, 0) 230px),
+      repeating-linear-gradient(
+        135deg,
+        var(--placeholder-a) 0 14px,
+        var(--placeholder-b) 14px 28px
+      );
     color: var(--ink);
     cursor: pointer;
     font: inherit;

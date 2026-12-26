@@ -46,7 +46,7 @@ const partnersIdx = getInstagramPosts().length > 0 ? '04' : '03';
       <div class="sec-head reveal"><span class="idx mono">01</span><h2>Profiili</h2></div>
       <div class="profile-grid">
         <div class="profile-photo reveal">
-          <PhotoSlot src="/images/portrait.jpg" alt="Esa-Pekka Mattila" placeholder="LISÄÄ MUOTOKUVA" aspect="4/5" loading="lazy" decoding="async" />
+          <PhotoSlot src="/images/portrait.jpg" alt="Esa-Pekka Mattila" placeholder="LISÄÄ MUOTOKUVA" aspect="4/5" sizes="(max-width: 860px) 100vw, 500px" loading="lazy" decoding="async" />
         </div>
         <div class="bio reveal">
           <p class="lead">MM- ja paralympiatason T54-luokan pyörätuolikelaaja</p>
@@ -82,7 +82,7 @@ const partnersIdx = getInstagramPosts().length > 0 ? '04' : '03';
           {posts.map((post) => (
             <a href={`/fi/blog/${cleanSlug(post.slug)}`} class="post reveal">
               <div class="post-thumb">
-                <PhotoSlot src={post.data.image} alt="" placeholder="JULKAISUN KUVA" aspect="16/10" objectPosition={post.data.imagePosition} loading="lazy" decoding="async" />
+                <PhotoSlot src={post.data.image} alt="" placeholder="JULKAISUN KUVA" aspect="16/10" sizes="(max-width: 860px) 100vw, 340px" objectPosition={post.data.imagePosition} loading="lazy" decoding="async" />
                 <CategoryBadge category={post.data.category} photo={post.data.photo} lang="fi" variant="chip" />
               </div>
               <div class="post-body">
@@ -233,7 +233,7 @@ const partnersIdx = getInstagramPosts().length > 0 ? '04' : '03';
     z-index: 3;
     padding: 14px 0 14px 16px;
     font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-size: 0.6875rem; /* 11px: the floor for text that is a link */
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
