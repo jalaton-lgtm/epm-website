@@ -8,6 +8,7 @@
     "predev": "node scripts/image-variants.mjs",
     "prebuild": "node scripts/fetch-instagram.mjs && node scripts/image-variants.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/csp.mjs",
     "preview": "astro preview",
     "check:dates": "node scripts/check-dates.mjs",
     "check": "npm run build && node scripts/check-dates.mjs",
