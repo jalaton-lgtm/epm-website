@@ -4,7 +4,7 @@
 // the full file whatever their screen. This writes width variants to a
 // gitignored folder, and PhotoSlot offers them through <picture> srcset, so
 // a phone picks a ~480-960px AVIF and the JPG stays the fallback. New photos
-// uploaded through Decap land in public/images and are picked up unchanged.
+// added to public/images are picked up unchanged.
 //
 // Runs after fetch-instagram in npm's `prebuild` hook (Instagram images only
 // exist once that has run) and as `predev`. Output is build output, not
@@ -20,7 +20,7 @@
 // Why a script and not astro:assets: the photos live in public/ and are
 // referenced by string from pages, blog frontmatter and the Instagram feed.
 // astro:assets only optimises images imported from src/, which would mean
-// moving every file and rewriting every reference, Decap CMS uploads included.
+// moving every file and rewriting every reference.
 //
 // Variants are skipped when they are newer than their source, so a local
 // `npm run dev` only pays for encoding the first time.

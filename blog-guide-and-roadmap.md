@@ -82,9 +82,9 @@ Ordered by value against effort, not by novelty. Nothing here is urgent; the sit
 | 6 | Results section | Structured championship results as data, rendered like the stats grid; fits the evidence-first identity better than prose | Half a day | Off-season |
 | 7 | Press page | Third-person boilerplate plus downloadable portrait and action photo; ends re-answering media requests by email | ~2 h | Before next championship cycle |
 | 8 | Photography section | The photo flag and X-E5 work suggest it; a gallery layout is a natural extension | Half a day | When there is a body of work |
-| 9 | Decap CMS OAuth | Browser editing without GitHub; only worth it if posting frequency makes the GitHub flow feel slow | ~2 h | If it earns itself |
+| 9 | Browser editing (CMS) | The unused Decap admin page was removed in December 2026; only worth adding a CMS if posting frequency makes the GitHub flow feel slow | ~2 h | If it earns itself |
 | 10 | hreflang pairing | Bilingual SEO done properly requires a translation-key field linking EN/FI posts | Half a day | Low priority |
-| 11 | DNS cleanup | Remove dormant mail records (MX, SPF, DKIM, mail CNAME), ftp, and localhost rows | 10 min | After item 2 |
+| 11 | DNS cleanup | Done December 2026: removed the ftp, mail and localhost records. Keep MX, SPF, DKIM and DMARC: email for ep@esapekkamattila.com depends on them | - | Done |
 | 12 | Domain email | hello@esapekkamattila.com via an email forwarding service, if a non-gmail address ever becomes worth having | ~1 h | Only on need |
 
 Two habits worth more than any feature. Write the summary field like it is the whole post, because for most readers on most platforms it is. And check Cloudflare Web Analytics monthly rather than daily: cookieless analytics answer "is anyone reading" and "which posts travel", which is all a personal site needs to know.

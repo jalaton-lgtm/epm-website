@@ -1,0 +1,12 @@
+# Security headers, applied by Cloudflare to every page and file.
+#
+# The Content-Security-Policy line is not here: scripts/csp.mjs adds it to
+# dist/_headers after each build, because it lists fingerprints of the inline
+# scripts Astro writes and those change with the code.
+#
+# HSTS has no includeSubDomains or preload on purpose. Both are hard to undo.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
