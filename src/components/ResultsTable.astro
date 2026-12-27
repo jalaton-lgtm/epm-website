@@ -1,0 +1,30 @@
+---
+import type { Result } from '../lib/results';
+
+export interface Props {
+  rows: Result[];
+  lang: 'en' | 'fi';
+}
+const { rows, lang } = Astro.props;
+const h = {
+  en: ['Year', 'Championship, 100 m T54', 'Result', 'Time'],
+  fi: ['Vuosi', 'Arvokisat, 100 m T54', 'Tulos', 'Aika'],
+}[lang];
+// The roles look redundant and are not: on a phone each row becomes a grid,
+// and changing `display` makes browsers drop the table for screen readers.
+---
+<table class="ledger" role="table" aria-label={h[1]}>
+  <thead role="rowgroup">
+    <tr class="label" role="row">{h.map((t) => <th role="columnheader" scope="col">{t}</th>)}</tr>
+  </thead>
+  <tbody role="rowgroup">
+    {rows.map((r) => (
+      <tr role="row">
+        <td role="cell" class="data">{r.year}</td>
+        <td role="cell">{r.event}</td>
+        <td role="cell" class:list={['key', { best: r.medal }]}>{r.result}</td>
+        <td role="cell" class="data">{r.time}&nbsp;s</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,414 +1,77 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoSlot from '../../components/PhotoSlot.astro';
-import CategoryBadge from '../../components/CategoryBadge.astro';
+import PostCard from '../../components/PostCard.astro';
+import ResultsTable from '../../components/ResultsTable.astro';
 import InstagramStrip from '../../components/InstagramStrip.astro';
+import PartnerAsk from '../../components/PartnerAsk.astro';
 import { getCollection } from 'astro:content';
-import { cleanSlug } from '../../lib/slug';
 import { person } from '../../lib/schema';
-import { getInstagramPosts } from '../../lib/instagram';
+import { recentResults } from '../../lib/results';
+import { telemetry } from '../../lib/telemetry';
 
 const posts = (await getCollection('blog', ({ data }) => data.lang === 'fi' && !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-
-// Partners follows the Instagram strip, which only renders when the
-// build-time feed has posts.
-const partnersIdx = getInstagramPosts().length > 0 ? '04' : '03';
+  .slice(0, 2);
 ---
 
 <BaseLayout title="Esa-Pekka Mattila" lang="fi" description="Esa-Pekka Mattila: T54-luokan pyörätuolikelaaja ja urheiluhallinnon ammattilainen. Kolminkertainen paralympiaurheilija. Kelaus, hallitustyö ja kumppanuudet." jsonLd={person}>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-photo">
-      <PhotoSlot src="/images/hero.jpg" alt="Esa-Pekka Mattila lähtöviivalla" placeholder="LISÄÄ KANSIKUVA" showLabel={false} objectPosition="50% 22%" loading="eager" fetchpriority="high" />
-    </div>
-    <div class="hero-inner wrap">
-      <h1 class="hero-name">Esa-Pekka<br /><span class="accent-text">Mattila.</span></h1>
-      <p class="kicker">Pyörätuolikelaus · 100m T54 · FIN</p>
-      <div class="hero-meta">
-        <span>LUOKKA <b>T54</b></span>
-        <span>HE 100M <b>14,08s</b></span>
-      </div>
-    </div>
-    <a class="photo-credit" href="https://tobil.ch/" target="_blank" rel="noopener">
-      Kuva <span>Tobias Lackner</span>
-    </a>
-    <div class="scrollcue" aria-hidden="true">
-      <span class="mono">SCROLL</span>
-      <span class="line"></span>
+  <section class="hero night">
+    {/* The photo is taller than most screens are wide, so its width follows
+        the height of the frame: 114svh is that height at the photo's ratio. */}
+    <PhotoSlot class="hero-photo" src="/images/hero.jpg" alt="Esa-Pekka Mattila kilpapyörätuolissa lähtöviivalla" sizes="max(100vw, 114svh)" loading="eager" fetchpriority="high" />
+    <div class="frame">
+      <h1 class="name">Esa-Pekka Mattila<span class="stop">.</span></h1>
+      <p class="lead a5">Pyörätuolikelaaja. 100 m, T54-luokka, Suomi.</p>
+      <p class="label credit b3">Kuva: <a href="https://tobil.ch/" target="_blank" rel="noopener">Tobias Lackner</a></p>
+      <dl class="facts">
+        <div><dt class="label">Maailmanlista</dt><dd class="heading">{telemetry.worldRank}</dd></div>
+        <div><dt class="label">Ennätys, 100 m</dt><dd class="heading">14,08&nbsp;s</dd></div>
+        <div><dt class="label">Paralympialaiset</dt><dd class="heading">Lontoo, Rio, Tokio</dd></div>
+        <div><dt class="label">EM-kisat 2021</dt><dd class="heading">Pronssi</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- PROFILE PREVIEW -->
-  <section id="profile-preview">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="idx mono">01</span><h2>Profiili</h2></div>
-      <div class="profile-grid">
-        <div class="profile-photo reveal">
-          <PhotoSlot src="/images/portrait.jpg" alt="Esa-Pekka Mattila" placeholder="LISÄÄ MUOTOKUVA" aspect="4/5" sizes="(max-width: 860px) 100vw, 500px" loading="lazy" decoding="async" />
-        </div>
-        <div class="bio reveal">
-          <p class="lead">MM- ja paralympiatason T54-luokan pyörätuolikelaaja</p>
-          <div class="rule-accent"></div>
-          <p>
-            Olen espoolainen 100 metrin pyörätuolikelaaja. Radan ulkopuolella
-            johdan Suomen Olympiakomitean urheilijavaliokuntaa,
-            ja minulla on hallitustehtäviä suomalaisessa urheilussa ja
-            vammaisalalla.
-          </p>
-          <div class="statgrid">
-            <div class="stat-block"><div class="k mono">HE · 100m</div><div class="stat-value accent-text">14,08s</div></div>
-            <div class="stat-block"><div class="k mono">Luokka</div><div class="stat-value">T54</div></div>
-            <div class="stat-block"><div class="k mono">Kansallisuus</div><div class="stat-value">FIN</div></div>
-            <div class="stat-block"><div class="k mono">Handle</div><div class="stat-value">@mattilae</div></div>
-          </div>
-          <a href="/fi/profile" class="more">Koko profiili →</a>
-        </div>
+  <section class="night band">
+    <div class="frame">
+      <PhotoSlot class="a3 photo tall" src="/images/portrait.jpg" alt="Esa-Pekka Mattila juoksuradalla, muotokuva" sizes="(max-width: 860px) 100vw, 490px" loading="lazy" decoding="async" />
+      <div class="b5 stack low">
+        <h2 class="title">Profiili</h2>
+        <p class="lead">MM- ja paralympiatason T54-luokan pyörätuolikelaaja.</p>
+        <p>
+          Olen espoolainen 100 metrin pyörätuolikelaaja. Radan ulkopuolella
+          johdan Suomen Olympiakomitean urheilijavaliokuntaa,
+          ja minulla on hallitustehtäviä suomalaisessa urheilussa ja
+          vammaisalalla.
+        </p>
+        <a class="link" href="/fi/profile">Koko profiili</a>
       </div>
     </div>
   </section>
 
-  <!-- BLOG PREVIEW -->
-  <section id="blog-preview">
-    <div class="wrap">
-      <div class="sec-head blog-head reveal">
-        <div class="idx-row"><span class="idx mono">02</span><h2>Blogi</h2></div>
-        <span class="mono">Kirjoituksia &amp; kuvia</span>
+  <section class="paper band">
+    <div class="frame">
+      <div class="a3 stack">
+        <h2 class="title">Tulokset</h2>
+        <p>Olen ollut maailman parhaan kahdeksikon joukossa vuodesta 2023. Seuraavaksi edessä ovat MM-kisat Taškentissa kesäkuussa 2027.</p>
+        <a class="link" href="/fi/press#results">Kaikki tulokset</a>
       </div>
-
-      {posts.length > 0 ? (
-        <div class="posts">
-          {posts.map((post) => (
-            <a href={`/fi/blog/${cleanSlug(post.slug)}`} class="post reveal">
-              <div class="post-thumb">
-                <PhotoSlot src={post.data.image} alt="" placeholder="JULKAISUN KUVA" aspect="16/10" sizes="(max-width: 860px) 100vw, 340px" objectPosition={post.data.imagePosition} loading="lazy" decoding="async" />
-                <CategoryBadge category={post.data.category} photo={post.data.photo} lang="fi" variant="chip" />
-              </div>
-              <div class="post-body">
-                <span class="mono post-date">{post.data.date.toISOString().slice(0, 10)}</span>
-                <h3>{post.data.title}</h3>
-                {post.data.summary && <p>{post.data.summary}</p>}
-                <span class="more">Lue →</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      ) : (
-        <p class="mono">Ei julkaisuja vielä.</p>
-      )}
-
-      <p class="more all-posts"><a href="/fi/blog">Kaikki julkaisut →</a></p>
+      <div class="b5"><ResultsTable rows={recentResults('fi')} lang="fi" /></div>
     </div>
   </section>
 
-  <!-- INSTAGRAM (renders nothing when the build-time feed is empty) -->
-  <InstagramStrip lang="fi" />
-
-  <!-- PARTNERS -->
-  <section id="partners-preview">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="idx mono">{partnersIdx}</span><h2>Kumppanit</h2></div>
-      <div class="partners-teaser reveal">
-        {/* Deliberately not a rendering of the English teaser, which says the
-            sport costs more than it pays. EP's call on 6.8.2026: that claim
-            does not carry in Finnish prose, so the Finnish states the cost and
-            stops there. A future pass will read this as a missing translation.
-            It is not. Leave it.
-
-            "kustantaa" in the "olla hintana" sense is EP's own word here.
-            Kielitoimiston sanakirja marks that sense arkikielinen, which is
-            the register he wants, not an error to correct. */}
-        <p>Kilpailu maailman huipulla on ammattiurheilua ja kustantaa sen mukaisesti. Siksi etsin kumppaneita.</p>
-        <a href="/fi/partners" class="more">Tehdään yhteistyötä →</a>
+  <section class="night band">
+    <div class="frame">
+      <h2 class="title">Kirjoituksia ja kuvia</h2>
+      {posts.map((post, i) => <PostCard post={post} lang="fi" index={i} />)}
+      <InstagramStrip lang="fi" />
+      <div class="row">
+        <a class="link" href="/fi/blog">Kaikki julkaisut</a>
+        <a class="link" href="https://instagram.com/mattilae" target="_blank" rel="noopener">Instagram, @mattilae</a>
       </div>
     </div>
   </section>
+
+  <PartnerAsk lang="fi" />
 </BaseLayout>
-
-<style>
-  .hero {
-    position: relative;
-    min-height: 100svh;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-  }
-  .hero-photo {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-  .hero-photo :global(.photo-slot) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .hero-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(14,13,12,0.7) 0%, rgba(14,13,12,0) 30%, rgba(14,13,12,0) 45%, rgba(14,13,12,0.78) 82%, rgba(14,13,12,1) 100%),
-      linear-gradient(90deg, rgba(14,13,12,0.65) 0%, rgba(14,13,12,0) 55%);
-  }
-  .hero-inner {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    padding-bottom: clamp(64px, 12vh, 130px);
-    padding-top: 140px;
-  }
-  /* Below 860px the copy spans the full width, so the left-hand gradient
-     no longer sits behind it, and the kicker lands on the orange race
-     chair (measured 2.0:1 at 375px). This shade is anchored to the text
-     block, not to a percentage of the photo, so it lands behind the kicker
-     whatever the phone's height. It fades in across the empty padding-top
-     and is solid from the kicker down; the face above stays untouched. */
-  @media (max-width: 860px) {
-    .hero-inner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(14,13,12,0) 0, rgba(14,13,12,0.8) 130px, rgba(14,13,12,0.8) 100%);
-    }
-  }
-  /* Below the name, on the dark end of the photo. Above it, the line crossed
-     the rider's hand and needed a blurred patch that read as a smudge. */
-  .hero .kicker {
-    margin-top: 28px;
-    /* Orange measured down to 3:1 over the wheel; only the dot keeps it. */
-    color: var(--ink);
-  }
-  .hero .kicker::before {
-    color: var(--accent);
-  }
-  .hero-name {
-    font-size: var(--text-hero);
-  }
-  .accent-text {
-    color: var(--accent);
-  }
-  .hero-name .accent-text {
-    text-shadow: 0 4px 28px rgba(14, 13, 12, 0.75);
-  }
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 26px;
-    margin-top: 16px;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.09em;
-    color: var(--muted);
-  }
-  .hero-meta b {
-    color: var(--ink);
-    font-weight: 500;
-  }
-  /* Photo credit sits on the opaque end of the hero gradient, so muted mono
-     reads without extra scrim. Colour split (label muted, name in ink)
-     mirrors .hero-meta. Generous padding is the tap target, not spacing —
-     the visible text still lands on the scrollcue's baseline. */
-  .photo-credit {
-    position: absolute;
-    right: var(--gutter);
-    bottom: 12px;
-    z-index: 3;
-    padding: 14px 0 14px 16px;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem; /* 11px: the floor for text that is a link */
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    transition: color 0.2s;
-  }
-  .photo-credit span {
-    color: var(--ink);
-  }
-  .photo-credit:hover,
-  .photo-credit:hover span {
-    color: var(--accent);
-  }
-
-  .scrollcue {
-    position: absolute;
-    bottom: 26px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-  .scrollcue .mono {
-    font-size: 0.625rem;
-    letter-spacing: 0.12em;
-  }
-  .scrollcue .line {
-    width: 1px;
-    height: 34px;
-    background: linear-gradient(var(--muted), transparent);
-    animation: cue 1.8s ease-in-out infinite;
-  }
-  @keyframes cue {
-    0%, 100% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
-    50% { opacity: 1; transform: scaleY(1); }
-  }
-
-  .sec-head {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 52px;
-  }
-  .sec-head .idx {
-    color: var(--accent);
-    font-size: 0.75rem;
-  }
-  #profile-preview {
-    border-top: 1px solid var(--rule);
-  }
-
-  .profile-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(32px, 6vw, 84px);
-    align-items: start;
-  }
-  .bio p {
-    font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
-    margin-bottom: var(--space-2);
-    max-width: 34rem;
-  }
-  .bio p.lead {
-    font-size: var(--text-lead);
-    line-height: 1.3;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    max-width: none;
-  }
-  .bio .rule-accent {
-    margin: var(--space-3) 0;
-  }
-  .statgrid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--rule);
-    margin: var(--space-2) 0 var(--space-3);
-    max-width: 26rem;
-  }
-  .stat-block {
-    background: var(--bg);
-    padding: 20px 20px 18px;
-  }
-  .more {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  #blog-preview {
-    border-top: 1px solid var(--rule);
-  }
-  .blog-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  .idx-row {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-  }
-  .posts {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-  .post {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: transform 0.22s ease, border-color 0.22s ease;
-    color: var(--ink);
-  }
-  .post:hover {
-    transform: translateY(-5px);
-    border-color: rgba(226, 94, 31, 0.5);
-  }
-  .post-thumb {
-    position: relative;
-  }
-  .post-body {
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 10px;
-  }
-  .post-body h3 {
-    margin: 0;
-  }
-  .post-body p {
-    font-size: 0.9375rem;
-    color: var(--muted);
-    flex: 1;
-  }
-  .post .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: gap 0.2s;
-  }
-  .post:hover .more {
-    gap: 12px;
-  }
-  .all-posts {
-    margin-top: var(--space-4);
-  }
-
-  /* ---- Partners CTA ---- */
-  #partners-preview {
-    border-top: 1px solid var(--rule);
-  }
-  .partners-teaser p {
-    font-size: var(--text-lead);
-    line-height: 1.3;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    max-width: 34rem;
-    margin-bottom: var(--space-3);
-  }
-  .partners-teaser .more {
-    display: inline-block;
-  }
-
-  @media (max-width: 860px) {
-    .profile-grid { grid-template-columns: 1fr; }
-    .posts { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 520px) {
-    .statgrid { grid-template-columns: 1fr; }
-    .hero-meta { gap: 8px 18px; }
-    /* Narrow enough that a right-aligned credit crowds the centred scroll
-       cue, so move it to the gutter and let it sit under the hero copy. */
-    .photo-credit {
-      right: auto;
-      left: var(--gutter);
-      padding: 14px 16px 14px 0;
-    }
-  }
-</style>

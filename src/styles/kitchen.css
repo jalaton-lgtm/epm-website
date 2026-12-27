@@ -3,7 +3,7 @@
 
   Global rather than scoped, because Astro's scoped styles cannot reach inside
   a framework island. Everything is prefixed `k-` so it cannot collide with the
-  rest of the site, and every colour comes from tokens.css — the planner is a
+  rest of the site, and every colour comes from the brand — the planner is a
   tool, but it is a tool on this site and it should not look borrowed.
 
   The prototype was Tailwind on a white ground with six accent hues. None of
@@ -11,6 +11,46 @@
   colours are spoken for. Protein/carbs/fat get the three category colours that
   are otherwise unused on this page, in their on-dark variants.
 */
+
+/* ---- tokens ----
+   The site's first token names. The rest of the site moved to system.css in
+   December 2026; the planner is dense and kept its own smaller scale. */
+
+:root {
+  --bg: #0E0D0C;
+  --surface: #161413;
+  --muted: #8E8A85;
+  --rule: rgba(244, 241, 236, 0.14);
+  --accent-competition: #C8392E;
+  --accent-personal-ondark: #6B6864;
+  --accent-training-ondark: #657686;
+  --accent-commercial-ondark: #587D61;
+  --font-display: var(--display);
+  --font-body: var(--text);
+  --font-mono: var(--data);
+  --text-stat: clamp(1.625rem, 3vw, 2.5rem);
+  --text-small: 0.9375rem;
+  --text-micro: 0.75rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+}
+
+/* Element defaults the planner was written against. :where() keeps them as
+   weak as the element rules they replace, so every .k- class still wins. */
+:where(.k) h3,
+:where(.k) h4 { font-family: var(--font-display); letter-spacing: -0.03em; line-height: 0.95; }
+:where(.k) h3 { font-size: 1.375rem; }
+:where(.k) p { max-width: none; }
+:where(.k) p + p { margin-top: 0; }
+:where(.k) .mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
 .k {
   --k-line: var(--rule);

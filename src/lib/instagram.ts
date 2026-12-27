@@ -3,9 +3,6 @@
 // That file is gitignored build output from scripts/fetch-instagram.mjs, so
 // it is read with node:fs behind existsSync rather than imported: an import
 // of a missing file would fail the build. Missing or unreadable → [].
-//
-// Shared by InstagramStrip.astro and the two homepages, which number the
-// Partners section after it (04 with the strip, 03 without).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -15,7 +12,6 @@ export interface InstagramPost {
   src: string;
   width: number | null;
   height: number | null;
-  alt: string;
 }
 
 export function getInstagramPosts(): InstagramPost[] {
