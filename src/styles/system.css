@@ -45,7 +45,7 @@ a:hover{text-decoration-color:var(--ink)}
 :focus-visible{outline:var(--mark) solid currentColor;outline-offset:4px}
 main:focus{outline:0} /* only a target for the skip link */
 p{max-width:var(--measure)}
-p,li{text-wrap:pretty}
+p,li,dd{text-wrap:pretty}
 p+p{margin-top:var(--s2)}
 
 /* 4. Type: six roles, three voices -------------------------------------- */
@@ -114,7 +114,7 @@ main>.band:first-child{padding-top:calc(var(--s6) + var(--target) + var(--s2))}
 picture{display:contents}
 .photo+.label{margin-top:var(--s1)}
 time{white-space:nowrap}
-.photo.tall{aspect-ratio:4/5}.photo.wide{aspect-ratio:16/10}
+.photo.tall{aspect-ratio:4/5}.photo.wide{aspect-ratio:16/10}.photo.screen{aspect-ratio:16/9} /* screen: matches a film beside it */
 .photo.full{height:clamp(300px,64svh,820px)} /* edge to edge between two sections, no text on it */
 
 .hero{padding-bottom:var(--s5)}
@@ -143,6 +143,8 @@ time{white-space:nowrap}
 .ledger .key{font-weight:600}
 .ledger li{padding-block:var(--s2)}
 .ledger>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--s3);align-items:baseline;border-top:var(--hair) solid var(--line);padding-block:var(--s2)}
+.ledger.half>div{grid-template-columns:repeat(2,minmax(0,1fr))} /* full width, split at the middle of the frame */
+@media(max-width:860px){.ledger.half>div{grid-template-columns:minmax(0,1fr)}}
 .ledger .best{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:var(--mark);text-underline-offset:var(--s1)}
 @media(max-width:860px){table.ledger,table.ledger tbody{display:block}table.ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table.ledger tr{display:grid;column-gap:var(--s2);grid-template-columns:var(--s4) minmax(0,1fr) auto;padding-block:var(--s2)}table.ledger td{padding:0}table.ledger .key{grid-column:2;grid-row:2}table.ledger td:last-child{grid-column:3;grid-row:1}}
 

@@ -35,73 +35,71 @@ import { currentPartners as p } from '../../lib/partners';
 
   <section class="night band" id="partnership">
     <div class="frame">
-      <div class="a4 stack">
-        <h2 class="title">Kumppanuudet</h2>
-        <PhotoSlot class="photo wide" src="/images/chair-wheel.jpg" alt="Lähikuva kilpapyörätuolin oranssista rungosta ja hiilikuitukiekosta, taustalla kelaushanska radalla" sizes="(max-width: 860px) 100vw, 644px" loading="lazy" decoding="async" />
+      <h2 class="title a4">Kumppanuudet</h2>
+      <div class="b4">
+        <p>
+          Kausi maailman huipulla maksaa noin 20 000 euroa ennen
+          elinkustannuksia: kilpapyörätuolit, harjoitusleirit, lennot,
+          fysioterapia, kilpailujen osallistumismaksut, kuluva ja
+          uusittava välineistö sekä muut kulut, kuten valmennus ja
+          asiantuntija-apu. Kilpailusuunnitelmani kulkee Taškentin
+          MM-kisoista kesäkuussa 2027 vuoden 2028 EM-kisojen kautta Los
+          Angelesiin 2028, joka on urani viimeinen huipentuma.
+        </p>
+        <p>
+          Omat kanavani ovat pienet, enkä väitä muuta. Ne ovat myös
+          kumppanin käytössä, mutta tavoittavuus ei synny niistä. Minä
+          tuon sisällön: kaksikymmentä vuotta kilpailua maailman
+          huipulla, sen rinnalla kulkeneen hallintouran ja näytöt siitä,
+          että puhun kameran edessä totta. Kumppanin kautta se tavoittaa paljon suuremman yleisön. Kun
+          Huawei kuvasi yhteistyömme puettavan teknologian parissa,
+          Wheels of Change keräsi yli 13 miljoonaa katselukertaa, <a
+          href="https://www.youtube.com/watch?v=zKV9IRRmU3U"
+          target="_blank" rel="noopener">7,7 miljoonaa YouTubessa</a> ja
+          <a
+          href="https://www.facebook.com/huawei/videos/wheels-of-change/1425655212392731/"
+          target="_blank" rel="noopener">5,7 miljoonaa Facebookissa</a>,
+          heidän kanavillaan eikä minun. Tätä työnjakoa ehdotan, ja se on
+          toiminut jo kerran.
+        </p>
       </div>
-      <div class="b4 stack">
-        <div>
-          <p>
-            Kausi maailman huipulla maksaa noin 20 000 euroa ennen
-            elinkustannuksia: kilpapyörätuolit, harjoitusleirit, lennot,
-            fysioterapia, kilpailujen osallistumismaksut, kuluva ja
-            uusittava välineistö sekä muut kulut, kuten valmennus ja
-            asiantuntija-apu. Kilpailusuunnitelmani kulkee Taškentin
-            MM-kisoista kesäkuussa 2027 vuoden 2028 EM-kisojen kautta Los
-            Angelesiin 2028, joka on urani viimeinen huipentuma.
-          </p>
-          <p>
-            Omat kanavani ovat pienet, enkä väitä muuta. Ne ovat myös
-            kumppanin käytössä, mutta tavoittavuus ei synny niistä. Minä
-            tuon sisällön: kaksikymmentä vuotta kilpailua maailman
-            huipulla, sen rinnalla kulkeneen hallintouran ja näytöt siitä,
-            että puhun kameran edessä totta. Kumppanin kautta se tavoittaa paljon suuremman yleisön. Kun
-            Huawei kuvasi yhteistyömme puettavan teknologian parissa,
-            Wheels of Change keräsi yli 13 miljoonaa katselukertaa, <a
-            href="https://www.youtube.com/watch?v=zKV9IRRmU3U"
-            target="_blank" rel="noopener">7,7 miljoonaa YouTubessa</a> ja
-            <a
-            href="https://www.facebook.com/huawei/videos/wheels-of-change/1425655212392731/"
-            target="_blank" rel="noopener">5,7 miljoonaa Facebookissa</a>,
-            heidän kanavillaan eikä minun. Tätä työnjakoa ehdotan, ja se on
-            toiminut jo kerran.
-          </p>
-        </div>
-        {/* Edellinen kappale väittää jotakin tavoittavuudesta; filmi on sen
-            näyttö, joten se sijoittuu suoraan kappaleen alle eikä osion
-            loppuun. Huawein kanava, Huawein filmi — tämä upottaa sen, ei
-            siirrä sitä tänne. */}
-        <VideoEmbed lang="fi" />
-        <div>
-          <p>
-            Ehdoista sovitaan tapauskohtaisesti. Etsin pientä joukkoa
-            merkityksellisiä kumppaneita, en paitaa täynnä logoja.
-          </p>
-          {/* Tulee heti "en paitaa täynnä logoja" -lauseen jälkeen, ja juuri
-              siinä on idea: nimeäminen toimii näyttönä yllä olevalle väitteelle
-              eikä erillisenä kehuna. Huawein tavoittavuusluvuista on kokonaisen
-              kappaleen väli, jottei näitä lueta yhtenä sponsorilistana.
+      {/* Edellinen kappale väittää jotakin tavoittavuudesta; filmi on sen
+          näyttö, joten se sijoittuu suoraan kappaleen alle eikä osion
+          loppuun. Huawein kanava, Huawein filmi — tämä upottaa sen, ei
+          siirrä sitä tänne. */}
+      {/* Filmi ja kuva ovat samankokoiset ja samalla rivillä. Alla oleva
+          otsikko ja ehdot erottavat Huawein filmin kumppanilistasta. */}
+      <div class="a4"><VideoEmbed lang="fi" /></div>
+      <PhotoSlot class="b4 photo screen" src="/images/chair-wheel.jpg" alt="Lähikuva kilpapyörätuolin oranssista rungosta ja hiilikuitukiekosta, taustalla kelaushanska radalla" sizes="(max-width: 860px) 100vw, 644px" loading="lazy" decoding="async" />
+      <h3 class="heading a4">Nykyiset kumppanit</h3>
+      <div class="b4">
+        <p>
+          Ehdoista sovitaan tapauskohtaisesti. Etsin pientä joukkoa
+          merkityksellisiä kumppaneita, en paitaa täynnä logoja.
+        </p>
+        {/* Tulee heti "en paitaa täynnä logoja" -lauseen jälkeen, ja juuri
+            siinä on idea: nimeäminen toimii näyttönä yllä olevalle väitteelle
+            eikä erillisenä kehuna. Huawein tavoittavuusluvuista on kokonaisen
+            kappaleen väli, jottei näitä lueta yhtenä sponsorilistana.
 
-              Englanninkielisellä sivulla on selite, jota tässä ei ole: suomalainen
-              lukija tietää, mikä Apteekki-tuotesarja on. Tarkoituksellinen ero,
-              ei puuttuva käännös. */}
-          <p>Nykyiset kumppanini ovat:</p>
-        </div>
-        <ul class="ledger">
-          <li>
-            <a href={p.apteekki.href} target="_blank" rel="noopener">{p.apteekki.name}</a>,
-            joka auttaa päivittäisten ravintolisien kanssa
-          </li>
-          <li>
-            <a href={p.linjaaho.href} target="_blank" rel="noopener">{p.linjaaho.name}</a>,
-            joka auttaa kehoani kestämään päivittäisen harjoittelun
-          </li>
-          <li>
-            <a href={p.tapiot.href} target="_blank" rel="noopener">{p.tapiot.name}</a>,
-            oma seurani, joka tukee uraani myös taloudellisesti
-          </li>
-        </ul>
+            Englanninkielisellä sivulla on selite, jota tässä ei ole: suomalainen
+            lukija tietää, mikä Apteekki-tuotesarja on. Tarkoituksellinen ero,
+            ei puuttuva käännös. */}
       </div>
+      <dl class="ledger half">
+        <div>
+          <dt class="key"><a href={p.apteekki.href} target="_blank" rel="noopener">{p.apteekki.name}</a></dt>
+          <dd>Auttaa päivittäisten ravintolisien kanssa</dd>
+        </div>
+        <div>
+          <dt class="key"><a href={p.linjaaho.href} target="_blank" rel="noopener">{p.linjaaho.name}</a></dt>
+          <dd>Auttaa kehoani kestämään päivittäisen harjoittelun</dd>
+        </div>
+        <div>
+          <dt class="key"><a href={p.tapiot.href} target="_blank" rel="noopener">{p.tapiot.name}</a></dt>
+          <dd>Oma seurani, joka tukee uraani myös taloudellisesti</dd>
+        </div>
+      </dl>
     </div>
   </section>
 

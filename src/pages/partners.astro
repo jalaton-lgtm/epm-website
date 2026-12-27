@@ -29,77 +29,74 @@ import { currentPartners as p } from '../lib/partners';
 
   <section class="night band" id="partnership">
     <div class="frame">
-      <div class="a4 stack">
-        <h2 class="title">Partnership</h2>
-        <PhotoSlot class="photo wide" src="/images/chair-wheel.jpg" alt="Close-up of the racing chair's orange frame and carbon wheel, with a racing glove on the track behind" sizes="(max-width: 860px) 100vw, 644px" loading="lazy" decoding="async" />
+      <h2 class="title a4">Partnership</h2>
+      <div class="b4">
+        <p>
+          A season at world level costs around €20,000 before living
+          costs: racing chairs, training camps, flights, physiotherapy,
+          competition entry fees, equipment that wears out and gets
+          replaced, and other costs such as coaching and expert help. My
+          competitive plan runs from the World Championships in Tashkent
+          in June 2027 through the European Championships in 2028, with
+          Los Angeles 2028 as the last highlight of my career.
+        </p>
+        <p>
+          My own channels are small and I won't pretend otherwise. They
+          are open to a partner as well, they are simply not where the
+          reach comes from. What I bring is the material: twenty years
+          of competing at world level, a governance career running
+          alongside it, and a track record of saying true things on
+          camera. Through a partner it reaches a much larger audience. When Huawei
+          filmed the work we did together on wearable technology, Wheels
+          of Change reached over 13 million views, <a
+          href="https://www.youtube.com/watch?v=zKV9IRRmU3U"
+          target="_blank" rel="noopener">7.7 million on YouTube</a> and
+          <a
+          href="https://www.facebook.com/huawei/videos/wheels-of-change/1425655212392731/"
+          target="_blank" rel="noopener">5.7 million on Facebook</a>, on
+          their channels rather than mine. That is the division of
+          labour I am proposing, and it has worked once already.
+        </p>
       </div>
-      <div class="b4 stack">
-        <div>
-          <p>
-            A season at world level costs around €20,000 before living
-            costs: racing chairs, training camps, flights, physiotherapy,
-            competition entry fees, equipment that wears out and gets
-            replaced, and other costs such as coaching and expert help. My
-            competitive plan runs from the World Championships in Tashkent
-            in June 2027 through the European Championships in 2028, with
-            Los Angeles 2028 as the last highlight of my career.
-          </p>
-          <p>
-            My own channels are small and I won't pretend otherwise. They
-            are open to a partner as well, they are simply not where the
-            reach comes from. What I bring is the material: twenty years
-            of competing at world level, a governance career running
-            alongside it, and a track record of saying true things on
-            camera. Through a partner it reaches a much larger audience. When Huawei
-            filmed the work we did together on wearable technology, Wheels
-            of Change reached over 13 million views, <a
-            href="https://www.youtube.com/watch?v=zKV9IRRmU3U"
-            target="_blank" rel="noopener">7.7 million on YouTube</a> and
-            <a
-            href="https://www.facebook.com/huawei/videos/wheels-of-change/1425655212392731/"
-            target="_blank" rel="noopener">5.7 million on Facebook</a>, on
-            their channels rather than mine. That is the division of
-            labour I am proposing, and it has worked once already.
-          </p>
-        </div>
-        {/* The paragraph above makes a claim about reach; the film is the
-            evidence for it, so it sits directly under that paragraph rather
-            than at the end of the section. Huawei's channel, Huawei's film —
-            this embeds it, it does not rehost it. */}
-        <VideoEmbed lang="en" />
-        <div>
-          <p>
-            Terms are defined case by case. I am looking for a small
-            number of meaningful partners, not a shirt full of logos.
-          </p>
-          {/* This lands immediately after "not a shirt full of logos", which is
-              the point of putting it here: the naming becomes the evidence for
-              the claim directly above it rather than a separate boast. One full
-              paragraph of separation from the Huawei reach figures, so the two
-              are not read as one list of sponsors.
+      {/* The paragraph above makes a claim about reach; the film is the
+          evidence for it, so it sits directly under that paragraph rather
+          than at the end of the section. Huawei's channel, Huawei's film —
+          this embeds it, it does not rehost it. */}
+      {/* Film and photo are the same size and share a row. The heading and
+          terms below keep Huawei's film apart from the partner list. */}
+      <div class="a4"><VideoEmbed lang="en" /></div>
+      <PhotoSlot class="b4 photo screen" src="/images/chair-wheel.jpg" alt="Close-up of the racing chair's orange frame and carbon wheel, with a racing glove on the track behind" sizes="(max-width: 860px) 100vw, 644px" loading="lazy" decoding="async" />
+      <h3 class="heading a4">Current partners</h3>
+      <div class="b4">
+        <p>
+          Terms are defined case by case. I am looking for a small
+          number of meaningful partners, not a shirt full of logos.
+        </p>
+        {/* This lands immediately after "not a shirt full of logos", which is
+            the point of putting it here: the naming becomes the evidence for
+            the claim directly above it rather than a separate boast. One full
+            paragraph of separation from the Huawei reach figures, so the two
+            are not read as one list of sponsors.
 
-              The English carries a gloss the Finnish does not — a Finnish
-              reader knows what Apteekki-tuotesarja is, a foreign one would read
-              it as a corner shop rather than the pharmacies' national trade
-              brand. Deliberate divergence, not a missing translation. */}
-          <p>My current partners are:</p>
-        </div>
-        <ul class="ledger">
-          <li>
-            <a href={p.apteekki.href} target="_blank" rel="noopener">{p.apteekki.name}</a>,
-            the Finnish pharmacies' own product range, helping me with my
-            daily supplement needs
-          </li>
-          <li>
-            <a href={p.linjaaho.href} target="_blank" rel="noopener">{p.linjaaho.name}</a>,
-            helping my body handle daily training
-          </li>
-          <li>
-            <a href={p.tapiot.href} target="_blank" rel="noopener">{p.tapiot.name}</a>,
-            my own club, supporting my racing financially
-          </li>
-        </ul>
+            The English carries a gloss the Finnish does not — a Finnish
+            reader knows what Apteekki-tuotesarja is, a foreign one would read
+            it as a corner shop rather than the pharmacies' national trade
+            brand. Deliberate divergence, not a missing translation. */}
       </div>
+      <dl class="ledger half">
+        <div>
+          <dt class="key"><a href={p.apteekki.href} target="_blank" rel="noopener">{p.apteekki.name}</a></dt>
+          <dd>The Finnish pharmacies' own product range, helping me with my daily supplement needs</dd>
+        </div>
+        <div>
+          <dt class="key"><a href={p.linjaaho.href} target="_blank" rel="noopener">{p.linjaaho.name}</a></dt>
+          <dd>Helping my body handle daily training</dd>
+        </div>
+        <div>
+          <dt class="key"><a href={p.tapiot.href} target="_blank" rel="noopener">{p.tapiot.name}</a></dt>
+          <dd>My own club, supporting my racing financially</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
