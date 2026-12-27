@@ -117,6 +117,14 @@ time{white-space:nowrap}
 .photo.tall{aspect-ratio:4/5}.photo.wide{aspect-ratio:16/10}.photo.screen{aspect-ratio:16/9} /* screen: matches a film beside it */
 .photo.full{height:clamp(300px,64svh,820px)} /* edge to edge between two sections, no text on it */
 
+/* Lane lines: a drawing for an opening without a photo. Beside the text on a
+   wide screen, under it on a phone, never behind it. */
+.lanes{position:relative}
+.lane-lines{color:var(--line);overflow:hidden}
+.lane-lines svg{display:block;width:100%;overflow:visible}
+@media(min-width:861px){.lanes .frame{position:relative}.lane-lines{position:absolute;inset:calc(var(--target) + var(--s2)*2) 0 0 50%;mask-image:linear-gradient(90deg,transparent,#000 11%)}.lane-lines svg{position:absolute;top:0;left:92px;width:auto;height:100%;transform:translateX(4.1%) rotate(16deg);transform-origin:60% 0}} /* tilted, with the number starting where the first biography heading ends */
+@media(max-width:860px){.lanes{display:flex;flex-direction:column-reverse;row-gap:var(--s4)}.lane-lines{height:54vw}} /* shows only the lines */
+
 .hero{padding-bottom:var(--s5)}
 .hero-photo{position:relative;height:clamp(420px,68svh,900px);overflow:hidden}
 .hero-photo img{height:calc(100% - var(--mark));object-position:var(--focus,36% 26%);animation:settle var(--settle) both}

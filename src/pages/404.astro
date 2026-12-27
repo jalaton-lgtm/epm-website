@@ -1,44 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
 
 // Single 404 for the whole site — Cloudflare Workers static assets
 // (not_found_handling: "404-page") serves dist/404.html for every
 // unmatched path, so this page carries both languages: EN primary,
 // FI block below. Old-WordPress URLs are handled upstream by
 // public/_redirects; anything landing here is genuinely gone.
+//
+// The photo is EP's own: a track with pieces missing, for a page that is
+// missing. The only stylised photo on the site (see DESIGN.md).
 ---
 
 <BaseLayout title="404" lang="en" description="Page not found.">
-  <section class="night band">
+  <section class="hero night">
+    <PhotoSlot class="hero-photo" src="/images/track-worn-dark.jpg" focus="50% 62%" alt="A worn running track with pieces of its surface missing" sizes="max(100vw, 102svh)" loading="eager" fetchpriority="high" />
     <div class="frame">
       <h1 class="title">404<span class="stop">.</span></h1>
-      <p class="lead a5">
-        Page not found. The site was rebuilt in 2026, so the address may
-        be outdated.
-      </p>
-      <nav class="row" aria-label="404 navigation">
-        <a class="link" href="/">Home</a>
-        <a class="link" href="/profile">Profile</a>
-        <a class="link" href="/blog">Blog</a>
-        <a class="link" href="/partners">Partners</a>
-        <a class="link" href="/press">Press</a>
-      </nav>
-    </div>
-  </section>
-
-  <section class="night band" lang="fi">
-    <div class="frame">
-      <p class="lead a5">
-        Sivua ei löytynyt. Sivusto on uudistettu vuonna 2026, joten
-        osoite voi olla vanhentunut.
-      </p>
-      <nav class="row" aria-label="404-navigaatio">
-        <a class="link" href="/fi/">Etusivu</a>
-        <a class="link" href="/fi/profile">Profiili</a>
-        <a class="link" href="/fi/blog">Blogi</a>
-        <a class="link" href="/fi/partners">Kumppanit</a>
-        <a class="link" href="/fi/press">Media</a>
-      </nav>
+      <div class="a4 stack">
+        <p class="lead">
+          Page not found. The site was rebuilt in 2026, so the address may
+          be outdated.
+        </p>
+        <nav class="row" aria-label="404 navigation">
+          <a class="link" href="/">Home</a>
+          <a class="link" href="/profile">Profile</a>
+          <a class="link" href="/blog">Blog</a>
+          <a class="link" href="/partners">Partners</a>
+          <a class="link" href="/press">Press</a>
+        </nav>
+      </div>
+      <div class="b4 stack" lang="fi">
+        <p class="lead">
+          Sivua ei löytynyt. Sivusto on uudistettu vuonna 2026, joten
+          osoite voi olla vanhentunut.
+        </p>
+        <nav class="row" aria-label="404-navigaatio">
+          <a class="link" href="/fi/">Etusivu</a>
+          <a class="link" href="/fi/profile">Profiili</a>
+          <a class="link" href="/fi/blog">Blogi</a>
+          <a class="link" href="/fi/partners">Kumppanit</a>
+          <a class="link" href="/fi/press">Media</a>
+        </nav>
+      </div>
     </div>
   </section>
 </BaseLayout>

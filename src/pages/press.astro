@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LaneLines from '../components/LaneLines.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
 import ResultsTable from '../components/ResultsTable.astro';
 import { results } from '../lib/results';
@@ -54,7 +55,8 @@ const facts = [
   lang="en"
   description="Press resources for Esa-Pekka Mattila, Finnish T54 wheelchair racer: biographies, fact sheet, results and a downloadable portrait."
 >
-  <section class="night band">
+  <section class="night band lanes">
+    <LaneLines />
     <div class="frame">
       <h1 class="title">Bios, facts,<br />results<span class="stop">.</span></h1>
       <p class="lead a5">
@@ -168,8 +170,9 @@ const facts = [
           <a href="/images/portrait.jpg" download="esa-pekka-mattila-01-portrait.jpg">Download the portrait</a>.
         </p>
         <p>
-          The other photographs on this site are not mine to license. If you
-          need an action shot, write and I will ask the photographer.
+          I took some of the other photographs on this site, but not all of
+          them are mine to license. If you need an action shot, write and I
+          will ask the photographer.
         </p>
       </div>
     </div>
