@@ -65,6 +65,7 @@ Square corners. Hairlines separate rows; boxes do not wrap content.
 - **Link**: ink text with a 2px underline, 48px tap height, no arrows.
 - **Menu**: transparent over a photo, solid after scrolling. On phones it fills the screen below the bar, and the close button stays in place.
 - **Hero**: photo above, name at wheel level. Text stays off the face and body.
+- **Full photo**: edge to edge between two sections, in full colour, with no text on it. At most one per page.
 - **Facts**: up to eight figures with labels.
 - **Ledger**: rows for results, roles and partners.
 - **Post**: photo, category and date, heading, summary. Latest post 5 columns, next one 3.

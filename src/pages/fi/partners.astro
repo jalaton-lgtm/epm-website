@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
 import VideoEmbed from '../../components/VideoEmbed.astro';
 import { currentPartners as p } from '../../lib/partners';
 
@@ -21,7 +22,8 @@ import { currentPartners as p } from '../../lib/partners';
   lang="fi"
   description="Kumppanuudet, puheenvuorot ja asiantuntijatyö Esa-Pekka Mattilan kanssa LA28-kisoihin asti. Mitä kumppanuus tarkoittaa ja mitä kausi maksaa."
 >
-  <section class="night band">
+  <section class="hero night">
+    <PhotoSlot class="hero-photo" src="/images/chair-speedometer.jpg" focus="50% 46%" alt="Näkymä kilpapyörätuolista: ohjaustanko, nopeusmittari ja edessä sininen rata" sizes="max(100vw, 102svh)" loading="eager" fetchpriority="high" />
     <div class="frame">
       <h1 class="title">Kumppanuudet,<br />puheenvuorot,<br />asiantuntija&shy;työ<span class="stop">.</span></h1>
       <p class="lead a5">
@@ -33,7 +35,10 @@ import { currentPartners as p } from '../../lib/partners';
 
   <section class="night band" id="partnership">
     <div class="frame">
-      <h2 class="title a4">Kumppanuudet</h2>
+      <div class="a4 stack">
+        <h2 class="title">Kumppanuudet</h2>
+        <PhotoSlot class="photo wide" src="/images/chair-wheel.jpg" alt="Lähikuva kilpapyörätuolin oranssista rungosta ja hiilikuitukiekosta, taustalla kelaushanska radalla" sizes="(max-width: 860px) 100vw, 644px" loading="lazy" decoding="async" />
+      </div>
       <div class="b4 stack">
         <div>
           <p>

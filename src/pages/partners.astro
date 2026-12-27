@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
 import { currentPartners as p } from '../lib/partners';
 
@@ -15,7 +16,8 @@ import { currentPartners as p } from '../lib/partners';
   lang="en"
   description="Partnership, speaking and advisory work with Esa-Pekka Mattila, T54 wheelchair racer, through LA28. What a partnership involves and what a season costs."
 >
-  <section class="night band">
+  <section class="hero night">
+    <PhotoSlot class="hero-photo" src="/images/chair-speedometer.jpg" focus="50% 46%" alt="The view from the racing chair: handlebar, speedometer and a blue track ahead" sizes="max(100vw, 102svh)" loading="eager" fetchpriority="high" />
     <div class="frame">
       <h1 class="title">Partnership,<br />speaking,<br />advisory<span class="stop">.</span></h1>
       <p class="lead a5">
@@ -27,7 +29,10 @@ import { currentPartners as p } from '../lib/partners';
 
   <section class="night band" id="partnership">
     <div class="frame">
-      <h2 class="title a4">Partnership</h2>
+      <div class="a4 stack">
+        <h2 class="title">Partnership</h2>
+        <PhotoSlot class="photo wide" src="/images/chair-wheel.jpg" alt="Close-up of the racing chair's orange frame and carbon wheel, with a racing glove on the track behind" sizes="(max-width: 860px) 100vw, 644px" loading="lazy" decoding="async" />
+      </div>
       <div class="b4 stack">
         <div>
           <p>
