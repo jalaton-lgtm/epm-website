@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LaneLines from '../../components/LaneLines.astro';
 import PhotoSlot from '../../components/PhotoSlot.astro';
 import ResultsTable from '../../components/ResultsTable.astro';
 import { results } from '../../lib/results';
@@ -49,7 +50,8 @@ const facts = [
   lang="fi"
   description="Median aineistot Esa-Pekka Mattilasta, T54-luokan pyörätuolikelaajasta: esittelytekstit, perustiedot, tulokset ja ladattava muotokuva."
 >
-  <section class="night band">
+  <section class="night band lanes">
+    <LaneLines />
     <div class="frame">
       <h1 class="title">Esittely, faktat,<br />tulokset<span class="stop">.</span></h1>
       <p class="lead a5">
@@ -165,8 +167,9 @@ const facts = [
           <a href="/images/portrait.jpg" download="esa-pekka-mattila-01-portrait.jpg">Lataa muotokuva</a>.
         </p>
         <p>
-          Muut tämän sivuston valokuvat eivät ole minun lisensoitavissani. Jos
-          tarvitset kuvaa radalta, ota yhteyttä, niin kysyn valokuvaajalta.
+          Olen ottanut osan sivuston muista valokuvista itse, mutta osa
+          kuvista on muiden kuvaamia. Suosittelen varmistamaan kuvaoikeudet
+          tapauskohtaisesti.
         </p>
       </div>
     </div>
