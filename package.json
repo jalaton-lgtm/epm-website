@@ -15,14 +15,20 @@
     "fetch:instagram": "node scripts/fetch-instagram.mjs"
   },
   "dependencies": {
-    "@astrojs/preact": "^3.5.3",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "3.2.1",
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource/inter-tight": "^5.1.0",
     "@fontsource/jetbrains-mono": "^5.1.0",
     "@fontsource/space-grotesk": "^5.1.0",
-    "astro": "^4.16.0",
+    "astro": "^7.5.3",
     "preact": "^10.29.8",
-    "sharp": "^0.33.5"
+    "sharp": "^0.35.6"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "node-html-parser": "^9.0.23"
   }
 }
