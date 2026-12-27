@@ -44,8 +44,10 @@ const SOURCE_EXT = new Set(['.jpg', '.jpeg', '.png']);
 // receive the whole original never gets a softer image than before. Steps
 // at or above the source width are dropped: never an upscale.
 const WIDTHS = [480, 960, 1600];
+// tune 'ssim' was sharp's AVIF default until 0.35, which switched to one that
+// makes smaller files with less detail at the same quality number.
 const FORMATS = [
-  { ext: 'avif', opts: { quality: 55, effort: 4 } },
+  { ext: 'avif', opts: { quality: 55, effort: 4, tune: 'ssim' } },
   { ext: 'webp', opts: { quality: 75 } },
 ];
 

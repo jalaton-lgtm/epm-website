@@ -57,33 +57,36 @@ const c = {
     <style is:inline>.film{display:none!important}</style>
     <a class="link" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">{c.fallback}</a>
   </noscript>
-</div>
 
-<script>
-  // Swap the plate for the real player on click. autoplay=1 is correct here
-  // and only here: the visitor pressed play, so the click is the consent
-  // that autoplay policies ask for, and without it they would have to press
-  // play twice.
-  document.querySelectorAll('.video').forEach((wrap) => {
-    const button = wrap.querySelector('.film');
-    if (!button) return;
-    button.addEventListener('click', () => {
-      const id = wrap.getAttribute('data-video-id');
-      const title = wrap.getAttribute('data-video-title') ?? '';
-      const frame = document.createElement('iframe');
-      frame.src =
-        `https://www.youtube-nocookie.com/embed/${id}` +
-        '?autoplay=1&rel=0&modestbranding=1';
-      frame.title = title;
-      frame.allow =
-        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.loading = 'lazy';
-      wrap.replaceChild(frame, button);
-      // Move focus into the player, so a keyboard user who just pressed the
-      // button is not dropped back at the top of the document when the
-      // element they were on disappears.
-      frame.focus();
+  {/* Inside .video on purpose. Astro leaves a script where it is written, and
+      after the closing tag it would sit between the film and what follows,
+      where the ".video+*" spacing rule in system.css would hit it instead. */}
+  <script>
+    // Swap the plate for the real player on click. autoplay=1 is correct here
+    // and only here: the visitor pressed play, so the click is the consent
+    // that autoplay policies ask for, and without it they would have to press
+    // play twice.
+    document.querySelectorAll('.video').forEach((wrap) => {
+      const button = wrap.querySelector('.film');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        const id = wrap.getAttribute('data-video-id');
+        const title = wrap.getAttribute('data-video-title') ?? '';
+        const frame = document.createElement('iframe');
+        frame.src =
+          `https://www.youtube-nocookie.com/embed/${id}` +
+          '?autoplay=1&rel=0&modestbranding=1';
+        frame.title = title;
+        frame.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        frame.allowFullscreen = true;
+        frame.loading = 'lazy';
+        wrap.replaceChild(frame, button);
+        // Move focus into the player, so a keyboard user who just pressed the
+        // button is not dropped back at the top of the document when the
+        // element they were on disappears.
+        frame.focus();
+      });
     });
-  });
-</script>
+  </script>
+</div>

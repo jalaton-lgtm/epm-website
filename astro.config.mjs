@@ -4,6 +4,17 @@ import preact from '@astrojs/preact';
 
 export default defineConfig({
   site: 'https://esapekkamattila.com',
+  // Keep a space where a line break separates two inline elements, as HTML
+  // does. Astro 7's default follows JSX rules and drops it, which would join
+  // words together.
+  compressHTML: true,
+  // Without a browser list, Astro 7's CSS minifier assumes the very newest
+  // browsers and strips the prefixed fallbacks. These are Vite's defaults.
+  vite: {
+    build: {
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
+  },
   integrations: [
     // Preact powers exactly one thing: the meal planner island at /kitchen.
     // Every other page on this site still ships zero JavaScript, and the

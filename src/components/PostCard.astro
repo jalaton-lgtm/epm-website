@@ -19,7 +19,7 @@ const { title, summary, image, imagePosition, category, photo, date } = post.dat
 const Heading = `h${level}` as 'h2' | 'h3';
 const wide = index % 2 === 0;
 ---
-<a class:list={['post', wide ? 'a5' : 'b3']} href={`${lang === 'fi' ? '/fi' : ''}/blog/${cleanSlug(post.slug)}`}>
+<a class:list={['post', wide ? 'a5' : 'b3']} href={`${lang === 'fi' ? '/fi' : ''}/blog/${cleanSlug(post.id)}`}>
   {image && <PhotoSlot class="photo wide" src={image} focus={imagePosition} sizes={`(max-width: 860px) 100vw, ${wide ? '820px' : '490px'}`} loading={loading} decoding="async" />}
   <p class="label"><CategoryBadge category={category} photo={photo} lang={lang} /> <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></p>
   <Heading class="heading">{title}</Heading>

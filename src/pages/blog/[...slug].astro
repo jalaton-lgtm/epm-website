@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryBadge from '../../components/CategoryBadge.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { cleanSlug } from '../../lib/slug';
 import { formatDate } from '../../lib/dates';
 import { blogPosting, person } from '../../lib/schema';
@@ -9,15 +9,15 @@ import { blogPosting, person } from '../../lib/schema';
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft);
   return posts.map((post) => ({
-    params: { slug: cleanSlug(post.slug) },
+    params: { slug: cleanSlug(post.id) },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 
-const postURL = new URL(`/blog/${cleanSlug(post.slug)}/`, Astro.site).href;
+const postURL = new URL(`/blog/${cleanSlug(post.id)}/`, Astro.site).href;
 const publishedTime = post.data.date.toISOString();
 const jsonLd = blogPosting({
   title: post.data.title,

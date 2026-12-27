@@ -1,8 +1,9 @@
 // Add the Content-Security-Policy header to dist/_headers.
 //
 // Runs as npm's `postbuild` hook. It reads every built page, fingerprints the
-// inline scripts (the `js` class in BaseLayout, Astro's island loader on
-// /kitchen) and allows exactly those. Editing one needs no manual step.
+// inline scripts (the `js` class in BaseLayout, the menu, the film button,
+// Astro's island loader on /kitchen) and allows exactly those. Editing one
+// needs no manual step.
 //
 // If you embed something from a new site, add its address below, or the
 // browser will block it. `astro dev` and `astro preview` do not send this
