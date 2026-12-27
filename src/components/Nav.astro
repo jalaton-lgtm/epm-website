@@ -1,5 +1,4 @@
 ---
-import Hud from './Hud.astro';
 import { canonicalPathOf, otherLangOf, twinOf, type Lang } from '../lib/i18n';
 
 export interface Props {
@@ -15,8 +14,6 @@ const otherLangPath = twinOf(canonicalPathOf(Astro.url.pathname, lang), lang);
 // correct: the post is not the blog index.
 const stripSlash = (p: string) => p.replace(/\/+$/, '') || '/';
 const currentPath = stripSlash(Astro.url.pathname);
-// The home pages are the only ones where the bar starts on top of a photo.
-const overPhoto = currentPath === '/' || currentPath === '/fi';
 
 const nav = {
   en: [
@@ -36,203 +33,59 @@ const nav = {
     { href: '/fi/press', label: 'Media' },
   ],
 };
+const c = {
+  en: { open: 'Menu', close: 'Close menu', nav: 'Primary', contact: 'Contact', home: 'EPM, home page' },
+  fi: { open: 'Valikko', close: 'Sulje valikko', nav: 'Päävalikko', contact: 'Yhteystiedot', home: 'EPM, etusivu' },
+}[lang];
 ---
 
-<header class:list={["nav", { "over-photo": overPhoto }]} id="site-nav">
-  <a href={lang === 'en' ? '/' : '/fi/'} class="brandmark">EPM</a>
-  <button class="navtoggle" id="navtoggle" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <nav class="links" id="navlinks" aria-label="Primary">
-    {nav[lang].map((item) => (
-      <a href={item.href} aria-current={stripSlash(item.href) === currentPath ? 'page' : undefined}>{item.label}</a>
-    ))}
-    <a href={otherLangPath} class="lang-switch" hreflang={otherLang}>
-      {lang === 'en' ? 'FI' : 'EN'}
-    </a>
-    <a href="mailto:ep@esapekkamattila.com" class="cta">{lang === 'en' ? 'Contact' : 'Yhteystiedot'}</a>
-    <Hud />
-  </nav>
+<header class="nav" id="site-nav">
+  <div class="frame">
+    <a class="brand" href={lang === 'en' ? '/' : '/fi/'} aria-label={c.home}>EPM</a>
+    <button class="toggle" type="button" aria-label={c.open} aria-expanded="false" aria-controls="menu" data-open={c.open} data-close={c.close}>
+      <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
+      <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg>
+    </button>
+    <nav aria-label={c.nav}>
+      <ul id="menu">
+        {nav[lang].map((item) => (
+          <li><a href={item.href} aria-current={stripSlash(item.href) === currentPath ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li><a href={otherLangPath} hreflang={otherLang} lang={otherLang} aria-label={otherLang === 'fi' ? 'FI, suomeksi' : 'EN, in English'}>{otherLang.toUpperCase()}</a></li>
+        <li><a class="button" href="mailto:ep@esapekkamattila.com">{c.contact}</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<style>
-  .nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px var(--gutter);
-    border-bottom: 1px solid transparent;
-    transition: background 0.3s, border-color 0.3s, padding 0.3s;
-  }
-  .nav.scrolled {
-    background: rgba(14, 13, 12, 0.82);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom-color: var(--rule);
-    padding-block: 13px;
-  }
-  .brandmark {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  .links {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .links a {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.09em;
-    color: var(--muted);
-    text-transform: uppercase;
-    padding: 8px 14px;
-  }
-  .links a:hover {
-    color: var(--ink);
-  }
-  /* "You are here": the current page's link sits in full ink against the
-     muted others. Accent stays reserved for the Contact CTA. */
-  .links a[aria-current="page"] {
-    color: var(--ink);
-  }
-  .links a.cta {
-    color: var(--accent);
-    border: 1px solid var(--accent);
-  }
-  /* Dark text on the orange fill: white on --accent is 3.6:1, under AA for
-     12px text; --bg on --accent is 5.4:1. */
-  .links a.cta:hover {
-    background: var(--accent);
-    color: var(--bg);
-  }
-  /* On the home hero, before scrolling, the bar sits on bright sky, where
-     muted and accent text measured 1.5-2.1:1. There the text goes to full
-     ink, the current page is marked by an underline instead of by being the
-     bright one, and Contact becomes a solid button. Desktop only: the phone
-     drawer has its own dark surface. */
-  @media (min-width: 861px) {
-    .nav.over-photo:not(.scrolled) .links a:not(.cta),
-    .nav.over-photo:not(.scrolled) :global(.hud .k) {
-      color: var(--ink);
-    }
-    .nav.over-photo:not(.scrolled) .links a:not(.cta):hover,
-    .nav.over-photo:not(.scrolled) .links a[aria-current="page"] {
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 8px;
-    }
-    .nav.over-photo:not(.scrolled) .links a.cta {
-      background: var(--accent);
-      color: var(--bg);
-    }
-    .nav.over-photo:not(.scrolled) .links a.cta:hover {
-      background: var(--ink);
-      border-color: var(--ink);
-    }
-  }
-  .navtoggle {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    /* 12px padding around the 22px bar stack makes the button 46x46. At the
-       previous 8px it measured 38x38 — past WCAG 2.5.8 (24px) but under the
-       44px touch guideline, and it is the one control a phone user cannot
-       avoid. */
-    padding: 12px;
-  }
-  .navtoggle span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--ink);
-    margin: 4px 0;
-    transition: 0.2s;
-  }
-
-  @media (max-width: 860px) {
-    .links {
-      position: fixed;
-      inset: 0 0 0 auto;
-      width: min(78vw, 320px);
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 4px;
-      background: var(--surface);
-      padding: 40px;
-      transform: translateX(100%);
-      /* The slide alone parks the links off-screen but leaves them in the tab
-         order — six invisible tab stops, confirmed with real Tab presses at
-         375px. visibility removes them from it; the 0.3s delay lets the slide
-         finish before it takes effect, so the animation is unchanged. */
-      visibility: hidden;
-      transition: transform 0.3s, visibility 0s linear 0.3s;
-      z-index: 99;
-    }
-    .links.open {
-      transform: none;
-      visibility: visible;
-      transition: transform 0.3s, visibility 0s;
-    }
-    .links a {
-      font-size: 0.9375rem;
-      padding: 12px 0;
-    }
-    .navtoggle {
-      display: block;
-    }
-    .navtoggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-    .navtoggle.open span:nth-child(2) { opacity: 0; }
-    .navtoggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-  }
-
-  /* The global reduced-motion rule shortens transition-duration but not
-     transition-delay, which would leave the closed drawer focusable for
-     0.3s. Drop the delay too — with no slide to wait for, there is nothing
-     for it to protect. */
-  @media (max-width: 860px) and (prefers-reduced-motion: reduce) {
-    .links {
-      transition-delay: 0s;
-    }
-  }
-</style>
-
 <script>
+  const root = document.documentElement;
   const nav = document.getElementById('site-nav');
+  const toggle = nav?.querySelector<HTMLButtonElement>('.toggle');
+
   const onScroll = () => nav?.classList.toggle('scrolled', window.scrollY > 40);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  const toggle = document.getElementById('navtoggle');
-  const links = document.getElementById('navlinks');
-  // One place sets the open/closed state, so aria-expanded can no longer
-  // drift from the drawer (link clicks used to close it without resetting
-  // the attribute). Opening moves focus to the first link; closing with
-  // Escape returns it to the toggle, so keyboard users are never left on a
-  // link that has just slid off-screen.
-  const setOpen = (open: boolean, focus = false) => {
-    links?.classList.toggle('open', open);
-    toggle?.classList.toggle('open', open);
+  // One place sets the open state, so the class, the ARIA state and the label
+  // cannot drift apart. While the menu covers the page, the page behind it is
+  // inert: Tab and screen readers stay in the bar and the menu.
+  const setOpen = (open: boolean) => {
+    root.classList.toggle('menu-open', open);
     toggle?.setAttribute('aria-expanded', String(open));
-    if (!focus) return;
-    if (open) links?.querySelector('a')?.focus();
-    else toggle?.focus();
+    toggle?.setAttribute('aria-label', (open ? toggle.dataset.close : toggle.dataset.open) ?? '');
+    document.querySelectorAll<HTMLElement>('main, footer').forEach((el) => (el.inert = open));
   };
-  toggle?.addEventListener('click', () => {
-    setOpen(!links?.classList.contains('open'), true);
-  });
-  links?.querySelectorAll('a').forEach((a) =>
-    a.addEventListener('click', () => setOpen(false))
-  );
+  const isOpen = () => root.classList.contains('menu-open');
+
+  toggle?.addEventListener('click', () => setOpen(!isOpen()));
+  nav?.querySelectorAll('li a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && links?.classList.contains('open')) setOpen(false, true);
+    if (e.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle?.focus();
+    }
   });
+  // Turning a tablet can cross the breakpoint with the menu open.
+  window.matchMedia('(min-width: 861px)').addEventListener('change', () => setOpen(false));
 </script>

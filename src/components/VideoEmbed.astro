@@ -21,33 +21,41 @@
 // The control is a real <button>, so keyboard operation and screen-reader
 // semantics come for free rather than being reconstructed with ARIA.
 
+//
+// The film is the same everywhere it appears, so its words live here.
+
 export interface Props {
-  id: string; // YouTube video id
-  title: string; // accessible name for the button and the iframe
-  label: string; // the plate's headline, e.g. the film's name
-  meta: string; // the small mono line under it, e.g. reach and credit
-  play: string; // visible button text, localised
-  fallback: string; // <noscript> link text, localised
+  lang: 'en' | 'fi';
 }
-const { id, title, label, meta, play, fallback } = Astro.props;
-const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+const { lang } = Astro.props;
+const id = 'zKV9IRRmU3U';
+const c = {
+  en: {
+    title: 'Wheels of Change: Huawei, featuring Esa-Pekka Mattila',
+    play: 'Huawei. Play the film',
+    fallback: 'Watch Wheels of Change on YouTube',
+  },
+  fi: {
+    title: 'Wheels of Change: Huawei, mukana Esa-Pekka Mattila',
+    play: 'Huawei. Katso video',
+    fallback: 'Katso Wheels of Change YouTubessa',
+  },
+}[lang];
 ---
 
-<div class="video-embed" data-video-id={id} data-video-title={title}>
-  <button type="button" class="plate" aria-label={title}>
-    <span class="plate-label">{label}</span>
-    <span class="plate-meta mono">{meta}</span>
-    <span class="plate-play mono" aria-hidden="true">▶ {play}</span>
+<div class="video" data-video-id={id} data-video-title={c.title}>
+  <button class="film" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" /></svg>
+    <span class="title">Wheels of Change</span>
+    <span>{c.play}</span>
   </button>
   {/* With JS off the button can never do anything, so the same discipline
       the footer applies to the contact address applies here: leave a real
       link behind. The <style> hides the dead button rather than showing a
       control that does nothing when pressed. */}
   <noscript>
-    <style is:inline>.video-embed .plate{display:none}</style>
-    <p class="video-fallback">
-      <a href={watchUrl} target="_blank" rel="noopener">{fallback}</a>
-    </p>
+    <style is:inline>.film{display:none!important}</style>
+    <a class="link" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener">{c.fallback}</a>
   </noscript>
 </div>
 
@@ -56,8 +64,8 @@ const watchUrl = `https://www.youtube.com/watch?v=${id}`;
   // and only here: the visitor pressed play, so the click is the consent
   // that autoplay policies ask for, and without it they would have to press
   // play twice.
-  document.querySelectorAll('.video-embed').forEach((wrap) => {
-    const button = wrap.querySelector('.plate');
+  document.querySelectorAll('.video').forEach((wrap) => {
+    const button = wrap.querySelector('.film');
     if (!button) return;
     button.addEventListener('click', () => {
       const id = wrap.getAttribute('data-video-id');
@@ -79,78 +87,3 @@ const watchUrl = `https://www.youtube.com/watch?v=${id}`;
     });
   });
 </script>
-
-<style>
-  .video-embed {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-  }
-  .video-embed :global(iframe),
-  .plate {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .plate {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-end;
-    gap: var(--space-1);
-    padding: var(--space-3);
-    text-align: left;
-    /* The text sits on the lower part of the plate. On the bare stripe the
-       muted meta line measured 4.0:1 and the orange play label 3.8:1, both
-       under 4.5:1. The top layer darkens the bottom toward --bg so the text
-       clears AA while the stripe still shows above it. Stops are in px from
-       the bottom, not %, because the text block is a fixed height: at 375px
-       the plate is only ~186px tall and a % ramp left the meta line at 4.4:1. */
-    background:
-      linear-gradient(0deg, rgba(14, 13, 12, 0.85) 0, rgba(14, 13, 12, 0.75) 150px, rgba(14, 13, 12, 0) 230px),
-      repeating-linear-gradient(
-        135deg,
-        var(--placeholder-a) 0 14px,
-        var(--placeholder-b) 14px 28px
-      );
-    color: var(--ink);
-    cursor: pointer;
-    font: inherit;
-  }
-  .plate-label {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    letter-spacing: -0.02em;
-    line-height: var(--line-tight);
-    text-transform: uppercase;
-  }
-  .plate-meta {
-    font-size: var(--text-micro);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .plate-play {
-    margin-top: var(--space-1);
-    font-size: var(--text-micro);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .plate:hover .plate-play {
-    color: var(--ink);
-  }
-  .video-fallback {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-3);
-    text-align: center;
-  }
-</style>

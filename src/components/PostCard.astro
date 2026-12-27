@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PhotoSlot from './PhotoSlot.astro';
+import CategoryBadge from './CategoryBadge.astro';
+import { cleanSlug } from '../lib/slug';
+import { formatDate } from '../lib/dates';
+
+export interface Props {
+  post: CollectionEntry<'blog'>;
+  lang: 'en' | 'fi';
+  /** Place in the list. Cards alternate five and three columns, latest first. */
+  index: number;
+  /** Heading level: 2 on the blog index, 3 under the home page's section title. */
+  level?: 2 | 3;
+  loading?: 'eager' | 'lazy';
+}
+const { post, lang, index, level = 3, loading = 'lazy' } = Astro.props;
+const { title, summary, image, imagePosition, category, photo, date } = post.data;
+const Heading = `h${level}` as 'h2' | 'h3';
+const wide = index % 2 === 0;
+---
+<a class:list={['post', wide ? 'a5' : 'b3']} href={`${lang === 'fi' ? '/fi' : ''}/blog/${cleanSlug(post.slug)}`}>
+  {image && <PhotoSlot class="photo wide" src={image} focus={imagePosition} sizes={`(max-width: 860px) 100vw, ${wide ? '820px' : '490px'}`} loading={loading} decoding="async" />}
+  <p class="label"><CategoryBadge category={category} photo={photo} lang={lang} /> <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></p>
+  <Heading class="heading">{title}</Heading>
+  {summary && <p>{summary}</p>}
+</a>

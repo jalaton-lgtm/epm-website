@@ -5,7 +5,7 @@
 // not source, and both paths are gitignored:
 //
 //   public/instagram/<id>.<ext>  the images, served from esapekkamattila.com
-//   src/data/instagram.json      [{ id, href, src, width, height, alt }]
+//   src/data/instagram.json      [{ id, href, src, width, height }]
 //
 // WHY BUILD TIME AND SELF-HOSTED. Visitors' browsers never talk to Behold or
 // Instagram. That keeps the launch report's privacy position true: no third
@@ -16,7 +16,7 @@
 // IT NEVER FAILS THE BUILD. Same principle as scripts/check-dates.mjs: an
 // Instagram outage must not be able to take production down. On any error
 // this logs, writes an empty array and exits 0. InstagramStrip.astro then
-// renders nothing, heading included.
+// renders nothing.
 //
 // The feed URL comes from the BEHOLD_FEED_URL build variable (Cloudflare
 // dashboard, or .env locally). The repo is public, so it is never committed.
@@ -34,8 +34,6 @@ const DATA_FILE = join(root, 'src/data/instagram.json');
 const MAX_POSTS = 6;
 const FEED_TIMEOUT_MS = 10_000;
 const IMAGE_TIMEOUT_MS = 15_000;
-const ALT_MAX = 120;
-const ALT_FALLBACK = 'Instagram post by Esa-Pekka Mattila';
 
 // Posts to leave out by Behold post id, for example the pinned 2024 post if
 // the feed carries it and Behold's dashboard cannot hide it. Empty until a
@@ -63,16 +61,6 @@ function resetImageDir() {
 function writeData(posts) {
   mkdirSync(dirname(DATA_FILE), { recursive: true });
   writeFileSync(DATA_FILE, JSON.stringify(posts, null, 2) + '\n');
-}
-
-/** Caption → alt text: whitespace collapsed, cut at a word boundary near ALT_MAX. */
-function altFrom(caption) {
-  const text = String(caption ?? '').replace(/\s+/g, ' ').trim();
-  if (!text) return ALT_FALLBACK;
-  if (text.length <= ALT_MAX) return text;
-  const cut = text.slice(0, ALT_MAX);
-  const space = cut.lastIndexOf(' ');
-  return (space > ALT_MAX * 0.6 ? cut.slice(0, space) : cut).replace(/[\s.,;:!?–—-]+$/, '') + '…';
 }
 
 /**
@@ -131,7 +119,6 @@ async function main() {
       id: String(p.id ?? '').replace(/[^A-Za-z0-9_-]/g, ''),
       href: p.permalink,
       size: p.sizes?.medium,
-      caption: p.prunedCaption ?? p.caption,
     }))
     .filter((p) => p.id && typeof p.href === 'string' && p.href.startsWith('https://') && p.size?.mediaUrl)
     .slice(0, MAX_POSTS);
@@ -152,7 +139,6 @@ async function main() {
         src: `/instagram/${file}`,
         width: Number(p.size.width) || null,
         height: Number(p.size.height) || null,
-        alt: altFrom(p.caption),
       };
     })
   );

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoSlot from '../../components/PhotoSlot.astro';
+import PartnerAsk from '../../components/PartnerAsk.astro';
 import { telemetry } from '../../lib/telemetry';
 import { person } from '../../lib/schema';
 
@@ -16,67 +17,44 @@ import { person } from '../../lib/schema';
 // -osumat. Nyt suorat verbit: "johdan", "kuulun", "olin ... pääsihteeri",
 // kuten fi/press.astro:ssa ja blogissa jo oli.
 
-// Maailmanranking ja kauden ennätys tulevat telemetry.ts:stä, samasta
-// lähteestä kuin HUD. HUD on aria-hidden, joten nämä kaksi lukua eivät
-// tavoittaneet ruudunlukijaa missään ennen tätä.
-//
-// Desimaalipilkku vaihdetaan tässä: telemetry.ts pitää yhtä jaettua merkkijonoa
-// pisteellä, ja HUD näyttää sen pisteellisenä myös suomeksi tarkoituksella
-// (mittarinäyttö, englanninkieliset otsikot). Tämä ruudukko on sivun omaa
-// tekstiä suomenkielisin otsikoin, joten tässä pätee pilkkukäytäntö.
-const stats = [
-  { label: 'HE · 100M', value: '14,08', unit: 's', accent: true },
-  { label: 'KE · 100M', value: telemetry.seasonBest.replace('.', ','), unit: 's' },
-  { label: 'MAAILMANLISTA', value: String(telemetry.worldRank), unit: '' },
-  { label: 'LUOKKA', value: 'T54', unit: '' },
-  { label: 'SYNTYNYT', value: '1989', unit: '' },
-  { label: 'HANDLE', value: '@mattilae', unit: '' },
-  { label: 'SEURA', value: 'Espoon Tapiot', unit: '', href: 'https://espoontapiot.fi/' },
-  { label: 'KOTIPAIKKA', value: 'Espoo', unit: '' },
+// Maailmanlistan sija ja kauden ennätys tulevat telemetry.ts:stä, joten
+// kisan jälkeen muokataan yhtä tiedostoa. Siellä desimaalit ovat pisteellisiä,
+// ja pilkku vaihdetaan tässä.
+const facts = [
+  { k: 'Ennätys, 100 m', v: '14,08\u00a0s' },
+  { k: 'Kauden ennätys, 100 m', v: `${telemetry.seasonBest.replace('.', ',')}\u00a0s` },
+  { k: 'Maailmanlista', v: telemetry.worldRank },
+  { k: 'Luokka', v: 'T54' },
+  { k: 'Syntynyt', v: '1989' },
+  { k: 'Kotipaikka', v: 'Espoo' },
+  { k: 'Seura', v: 'Espoon Tapiot', href: 'https://espoontapiot.fi/' },
 ];
 ---
 
 <BaseLayout title="Profiili" lang="fi" description="Esa-Pekka Mattila: T54-luokan pyörätuolikelaaja ja urheiluhallinnon ammattilainen. Ura, roolit ja tausta." jsonLd={person}>
-  <section class="profile-hero">
-    <div class="wrap">
-      <p class="kicker">Profiili</p>
-      <h1>Esa-Pekka Mattila</h1>
-    </div>
-  </section>
-
-  <section class="profile-body">
-    <div class="wrap profile-grid">
-      <div class="profile-photo reveal">
-        <PhotoSlot src="/images/portrait.jpg" alt="Esa-Pekka Mattila" placeholder="LISÄÄ MUOTOKUVA" aspect="4/5" sizes="(max-width: 860px) 100vw, 500px" />
-      </div>
-      <div class="bio reveal">
-        <p class="lead">
-          Para-urheilija ja urheiluhallinnon ammattilainen.
-        </p>
-        <div class="rule-accent"></div>
+  <section class="night band">
+    <div class="frame">
+      <h1 class="title">Esa-Pekka Mattila<span class="stop">.</span></h1>
+      <PhotoSlot class="a3 photo tall" src="/images/portrait.jpg" alt="Esa-Pekka Mattila juoksuradalla, muotokuva" sizes="(max-width: 860px) 100vw, 490px" />
+      <div class="b5 stack">
+        <p class="lead">Para-urheilija ja urheiluhallinnon ammattilainen.</p>
         <p>
           Kansainvälisen tason pyörätuolikelaaja vuodesta 2005 sekä
           hallitusaktiivi suomalaisissa urheilujärjestöissä.
         </p>
-
-        <div class="statgrid">
-          {stats.map((s) => (
-            <div class="stat-block">
-              <div class="k mono">{s.label}</div>
-              <div class={`stat-value ${s.accent ? 'accent-text' : ''}`}>
-                {s.href ? <a href={s.href} target="_blank" rel="noopener">{s.value}{s.unit}</a> : `${s.value}${s.unit}`}
-              </div>
-            </div>
+        <dl class="facts">
+          {facts.map((f) => (
+            <div><dt class="label">{f.k}</dt><dd class="heading">{f.href ? <a href={f.href} target="_blank" rel="noopener">{f.v}</a> : f.v}</dd></div>
           ))}
-        </div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="narrative">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="idx mono">01</span><h2>Radalla</h2></div>
-      <div class="prose reveal">
+  <section class="night band">
+    <div class="frame">
+      <h2 class="title a4">Radalla</h2>
+      <div class="b4">
         <p>
           Olen kilpaillut kansainvälisesti vuodesta 2005: kolmet
           paralympialaiset (Lontoo 2012, Rio 2016, Tokio 2020) sekä kilpaillut lukuisissa MM-
@@ -98,10 +76,10 @@ const stats = [
     </div>
   </section>
 
-  <section class="narrative">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="idx mono">02</span><h2>Radan ulkopuolella</h2></div>
-      <div class="prose reveal">
+  <section class="night band">
+    <div class="frame">
+      <h2 class="title a4">Radan ulkopuolella</h2>
+      <div class="b4">
         <p>
           Johdan Suomen Olympiakomitean urheilijavaliokuntaa ja kuulun
           Olympiakomitean hallitukseen. Tavoitteenani on tehdä urheilijoiden
@@ -124,10 +102,10 @@ const stats = [
     </div>
   </section>
 
-  <section class="narrative">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="idx mono">03</span><h2>Nyt</h2></div>
-      <div class="prose reveal">
+  <section class="night band">
+    <div class="frame">
+      <h2 class="title a4">Nyt</h2>
+      <div class="b4">
         <p>
           Viimeistelen maisterintutkintoa yritysjuridiikasta,
           sivuaineena taloustiede, ja teen asiantuntijatyötä pyörätuoli- ja
@@ -139,107 +117,22 @@ const stats = [
     </div>
   </section>
 
-  <section class="roles">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="idx mono">04</span><h2>Roolit</h2></div>
-      <ul class="role-list reveal">
-        <li>Urheilija: 100 metriä T54-luokassa, MM- ja paralympiataso</li>
-        <li>Urheilijavaliokunnan puheenjohtaja, Suomen Olympiakomitea</li>
-        <li>Hallituksen jäsen, Suomen Olympiakomitea</li> 
-        <li>Hallituksen jäsen, Suomen Urheiluliitto</li>
-        <li>Hallituksen jäsen, Suomen Urheilijat ry</li>
-        <li>Varapuheenjohtaja, Abilis-säätiö</li>
-        <li>Neuvonantaja, pyörätuoli- ja apuvälineteknologia sekä vammaisala</li>
-      </ul>
+  <section class="paper band" id="roles">
+    <div class="frame">
+      <h2 class="title a4">Roolit</h2>
+      <div class="b4 stack">
+        <ul class="ledger">
+          <li>Urheilija: 100 metriä T54-luokassa, MM- ja paralympiataso</li>
+          <li>Urheilijavaliokunnan puheenjohtaja, Suomen Olympiakomitea</li>
+          <li>Hallituksen jäsen, Suomen Olympiakomitea</li> 
+          <li>Hallituksen jäsen, Suomen Urheiluliitto</li>
+          <li>Hallituksen jäsen, Suomen Urheilijat ry</li>
+          <li>Varapuheenjohtaja, Abilis-säätiö</li>
+          <li>Neuvonantaja, pyörätuoli- ja apuvälineteknologia sekä vammaisala</li>
+        </ul>
+      </div>
     </div>
   </section>
+
+  <PartnerAsk lang="fi" />
 </BaseLayout>
-
-<style>
-  .profile-hero {
-    padding-top: clamp(140px, 20vh, 200px);
-    padding-bottom: var(--space-4);
-  }
-  .profile-hero h1 {
-    margin-top: var(--space-2);
-  }
-  .accent-text {
-    color: var(--accent);
-  }
-  .profile-body {
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--rule);
-  }
-  .profile-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: clamp(32px, 6vw, 84px);
-    align-items: start;
-  }
-  .bio p {
-    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-    margin-bottom: var(--space-2);
-    max-width: 36rem;
-  }
-  .bio p.lead {
-    font-size: var(--text-lead);
-    line-height: 1.3;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    max-width: none;
-  }
-  .bio .rule-accent {
-    margin: var(--space-3) 0;
-  }
-  .statgrid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--rule);
-    margin-top: var(--space-3);
-    max-width: 28rem;
-  }
-  .stat-block {
-    background: var(--bg);
-    padding: 20px 20px 18px;
-  }
-  .narrative {
-    border-top: 1px solid var(--rule);
-  }
-  .narrative .prose p {
-    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-    margin-bottom: var(--space-2);
-    max-width: 36rem;
-  }
-  .roles {
-    border-top: 1px solid var(--rule);
-  }
-  .sec-head {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: var(--space-3);
-  }
-  .sec-head .idx {
-    color: var(--accent);
-    font-size: 0.75rem;
-  }
-  .role-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    max-width: var(--maxw);
-  }
-  .role-list li {
-    padding: var(--space-1) 0 var(--space-1) var(--space-2);
-    border-left: 2px solid var(--accent);
-  }
-
-  @media (max-width: 860px) {
-    .profile-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 520px) {
-    .statgrid { grid-template-columns: 1fr; }
-  }
-</style>

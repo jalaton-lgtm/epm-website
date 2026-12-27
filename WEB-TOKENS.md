@@ -1,5 +1,8 @@
 # Web Tokens Reference
 
+> **Superseded in December 2026 by [DESIGN.md](DESIGN.md).** Kept for the history of
+> the first version. The old token names now live only in `src/styles/kitchen.css`.
+
 Companion to `design_handoff_epm_brand/brand-tokens.jsx` (your source of
 truth for social cards and slides). That file defines `social` and `slide`
 surfaces only — nothing for a website. This doc covers the third surface:

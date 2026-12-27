@@ -59,8 +59,8 @@ export const person = {
 // It cannot tell copy from CSS, so it asks — see scripts/check-dates.mjs, and
 // tag a markup-only commit [no-copy].
 export const pageUpdated: Record<string, string> = {
-  '/': '2026-12-05',
-  '/profile': '2026-12-05',
+  '/': '2026-12-27',
+  '/profile': '2026-12-27',
   '/partners': '2026-11-12',
   '/press': '2026-12-05',
 };
