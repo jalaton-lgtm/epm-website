@@ -8,7 +8,7 @@ import PartnerAsk from '../components/PartnerAsk.astro';
 import { getCollection } from 'astro:content';
 import { person } from '../lib/schema';
 import { recentResults } from '../lib/results';
-import { telemetry } from '../lib/telemetry';
+import { ordinal, telemetry } from '../lib/telemetry';
 
 const posts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -22,10 +22,10 @@ const posts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !
     <PhotoSlot class="hero-photo" src="/images/hero.jpg" alt="Esa-Pekka Mattila at the start line in a racing wheelchair" sizes="max(100vw, 114svh)" loading="eager" fetchpriority="high" />
     <div class="frame">
       <h1 class="name">Esa-Pekka Mattila<span class="stop">.</span></h1>
-      <p class="lead a5">Wheelchair racer. 100 m, class T54, Finland.</p>
+      <p class="lead a5">100 m wheelchair racer, class T54, Finland.</p>
       <p class="label credit b3">Photo: <a href="https://tobil.ch/" target="_blank" rel="noopener">Tobias Lackner</a></p>
       <dl class="facts">
-        <div><dt class="label">World rank</dt><dd class="heading">{telemetry.worldRank}</dd></div>
+        <div><dt class="label">World rank, {telemetry.rankYear}</dt><dd class="heading">{ordinal(telemetry.worldRank, 'en')}</dd></div>
         <div><dt class="label">Personal best, 100 m</dt><dd class="heading">14.08&nbsp;s</dd></div>
         <div><dt class="label">Paralympic Games</dt><dd class="heading">London, Rio, Tokyo</dd></div>
         <div><dt class="label">European Championships 2021</dt><dd class="heading">Bronze</dd></div>

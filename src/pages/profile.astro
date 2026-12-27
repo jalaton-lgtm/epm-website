@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
 import PartnerAsk from '../components/PartnerAsk.astro';
-import { telemetry } from '../lib/telemetry';
+import { ordinal, telemetry } from '../lib/telemetry';
 import { person } from '../lib/schema';
 
 // Copy confirmed by EP (July 2026): first person site-wide, chair of the
@@ -15,7 +15,7 @@ import { person } from '../lib/schema';
 const facts = [
   { k: 'Personal best, 100 m', v: '14.08\u00a0s' },
   { k: 'Season best, 100 m', v: `${telemetry.seasonBest}\u00a0s` },
-  { k: 'World rank', v: telemetry.worldRank },
+  { k: `World rank, ${telemetry.rankYear}`, v: ordinal(telemetry.worldRank, 'en') },
   { k: 'Classification', v: 'T54' },
   { k: 'Born', v: '1989' },
   { k: 'Based', v: 'Espoo' },

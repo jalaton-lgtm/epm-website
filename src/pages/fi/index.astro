@@ -8,7 +8,7 @@ import PartnerAsk from '../../components/PartnerAsk.astro';
 import { getCollection } from 'astro:content';
 import { person } from '../../lib/schema';
 import { recentResults } from '../../lib/results';
-import { telemetry } from '../../lib/telemetry';
+import { ordinal, telemetry } from '../../lib/telemetry';
 
 const posts = (await getCollection('blog', ({ data }) => data.lang === 'fi' && !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -22,10 +22,10 @@ const posts = (await getCollection('blog', ({ data }) => data.lang === 'fi' && !
     <PhotoSlot class="hero-photo" src="/images/hero.jpg" alt="Esa-Pekka Mattila kilpapyörätuolissa lähtöviivalla" sizes="max(100vw, 114svh)" loading="eager" fetchpriority="high" />
     <div class="frame">
       <h1 class="name">Esa-Pekka Mattila<span class="stop">.</span></h1>
-      <p class="lead a5">Pyörätuolikelaaja. 100 m, T54-luokka, Suomi.</p>
+      <p class="lead a5">100 metrin pyörätuolikelaaja, T54-&NoBreak;luokka, Suomi.</p>
       <p class="label credit b3">Kuva: <a href="https://tobil.ch/" target="_blank" rel="noopener">Tobias Lackner</a></p>
       <dl class="facts">
-        <div><dt class="label">Maailmanlista</dt><dd class="heading">{telemetry.worldRank}</dd></div>
+        <div><dt class="label">Maailmanlista {telemetry.rankYear}</dt><dd class="heading">{ordinal(telemetry.worldRank, 'fi')}</dd></div>
         <div><dt class="label">Ennätys, 100 m</dt><dd class="heading">14,08&nbsp;s</dd></div>
         <div><dt class="label">Paralympialaiset</dt><dd class="heading">Lontoo, Rio, Tokio</dd></div>
         <div><dt class="label">EM-kisat 2021</dt><dd class="heading">Pronssi</dd></div>
@@ -54,7 +54,7 @@ const posts = (await getCollection('blog', ({ data }) => data.lang === 'fi' && !
     <div class="frame">
       <div class="a3 stack">
         <h2 class="title">Tulokset</h2>
-        <p>Olen ollut maailman parhaan kahdeksikon joukossa vuodesta 2023. Seuraavaksi edessä ovat MM-kisat Taškentissa kesäkuussa 2027.</p>
+        <p>Olen ollut maailman parhaan kahdeksikon joukossa vuodesta 2023. Seuraavat arvokisani ovat MM-kisat Taškentissa kesäkuussa 2027.</p>
         <a class="link" href="/fi/press#results">Kaikki tulokset</a>
       </div>
       <div class="b5"><ResultsTable rows={recentResults('fi')} lang="fi" /></div>
