@@ -1,9 +1,8 @@
 ---
 // The one request of the home and profile pages: the orange section, last
-// before the footer. The Finnish is not a translation of the English. EP
-// settled its "Kilpailu maailman huipulla" sentences on 6.8.2026 because the
-// English claim (the sport costs more than it pays) does not carry in Finnish.
-// "kustantaa" in the "olla hintana" sense is EP's own word. Leave it.
+// before the footer. The offer (photos, visibility, a talk) and the terms come
+// from EP's own LinkedIn post of 5.11.2026. On 27.12.2026 EP rejected the
+// earlier version built on "distribution" / "jakelu" as sounding like AI.
 import VideoEmbed from './VideoEmbed.astro';
 
 export interface Props {
@@ -18,7 +17,7 @@ const { lang } = Astro.props;
         <h2 class="title">Kumppanuudet avoinna LA28:aan asti</h2>
         <div class="a3 stack">
           <p class="lead">Kun Huawei kuvasi yhteistyömme puettavan teknologian parissa, Wheels of Change keräsi yli 13 miljoonaa katselukertaa.</p>
-          <p>Kilpailu maailman huipulla on ammattiurheilua ja kustantaa sen mukaisesti. Siksi etsin kumppaneita. Kumppani tuo jakelun. Minä tuon sisällön: kaksikymmentä vuotta kilpailua maailman huipulla ja sen rinnalla kulkeneen hallintouran.</p>
+          <p>Edessä ovat urani kaksi viimeistä kautta, ja etsin niille vielä yrityskumppaneita. Vastineeksi tarjoan esimerkiksi kuvia, somenäkyvyyttä ja puheenvuoron yrityksesi tilaisuudessa. Kumppanuuksista sovitaan tapauskohtaisesti.</p>
           <a class="button" href="/fi/partners">Tehdään yhteistyötä</a>
         </div>
       </Fragment>
@@ -27,7 +26,7 @@ const { lang } = Astro.props;
         <h2 class="title">Open to partners through LA28</h2>
         <div class="a3 stack">
           <p class="lead">When Huawei filmed the work we did together on wearable technology, Wheels of Change reached over 13 million views.</p>
-          <p>What a partner brings is distribution. What I bring is the material: twenty years of competing at world level and a governance career running alongside it.</p>
+          <p>The next two seasons are the last of my career, and I am still looking for partners for them. In return I can offer photos, social media visibility and a talk at your company's event, for example. Terms are agreed case by case.</p>
           <a class="button" href="/partners">Work with me</a>
         </div>
       </Fragment>
